@@ -76,7 +76,7 @@
 }
 
 .topbar-actions { display: flex; align-items: center; flex: 0 0 auto; margin-left: auto; }
-.topbar-actions .btn.sm { padding-inline: var(--space-2); }
+.topbar-actions .btn.sm { min-height: var(--control-md); padding-inline: var(--space-2); }
 
 /* Navegación principal en el header (≥768). Es <nav>, no un tablist. */
 .navtabs { display: none; gap: var(--space-1); }
@@ -123,6 +123,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  justify-content: center;
+  min-width: var(--control-md);
   min-height: var(--control-md);
   padding-inline: var(--space-3);
   border-radius: var(--radius-sm);
@@ -195,7 +197,7 @@
 /* Los filtros finos se pliegan en móvil: desplegados dejaban 394px de cromo
    antes del primer ejercicio. El buscador, el conmutador y el recuento se
    quedan siempre, y el botón lleva cuántos filtros hay puestos. */
-.filterbar-toggle { margin-left: auto; }
+.filterbar-toggle { margin-left: auto; padding-inline: var(--space-3); }
 .filterbar[data-filters="closed"] .chip-row,
 .filterbar[data-filters="closed"] .pill-scroll,
 .filterbar[data-filters="closed"] .filterbar-dropdowns { display: none; }

@@ -69,8 +69,8 @@ export const GUIDE: Record<GuideTopic, Topic> = {
         en: "Any exercise in your plan can be swapped for another that trains the same muscle with a similar movement. We rank the alternatives by how close they are, and put the ones your kit allows first.",
       },
       {
-        es: "No hay límite y no hace falta pagar: un plan que no se puede ajustar al gimnasio de tu barrio no sirve de nada.",
-        en: "There is no limit and it is not a paid feature: a plan you cannot adjust to the gym down the street is no plan at all.",
+        es: "No hay límite: un plan que no se puede ajustar al gimnasio de tu barrio no sirve de nada.",
+        en: "There is no limit: a plan you cannot adjust to the gym down the street is no plan at all.",
       },
     ],
   },
@@ -94,8 +94,8 @@ export const GUIDE: Record<GuideTopic, Topic> = {
   streak: {
     name: { es: "La racha", en: "Your streak" },
     lead: {
-      es: "Semanas seguidas entrenando. Es gratis y siempre lo será.",
-      en: "Consecutive weeks of training. It is free, and it always will be.",
+      es: "Semanas seguidas entrenando, sin fallar ninguna.",
+      en: "Consecutive weeks of training, without missing one.",
     },
     body: [
       {
@@ -103,8 +103,8 @@ export const GUIDE: Record<GuideTopic, Topic> = {
         en: "The streak counts weeks, not days. Train at least once in the week and it stays alive: it does not break because something came up on a Tuesday, which is what real life looks like.",
       },
       {
-        es: "Es lo único que de verdad predice si vas a seguir entrenando en tres meses. Por eso está en la pantalla de inicio y por eso nunca va a costar dinero.",
-        en: "It is the one thing that really predicts whether you will still be training in three months. That is why it sits on the home screen, and why it will never cost money.",
+        es: "Es lo único que de verdad predice si vas a seguir entrenando en tres meses. Por eso está en la pantalla de inicio.",
+        en: "It is the one thing that really predicts whether you will still be training in three months. That is why it sits on the home screen.",
       },
     ],
   },
@@ -120,8 +120,8 @@ export const GUIDE: Record<GuideTopic, Topic> = {
         en: "Progress gathers everything you logged: how many workouts you have done, the total load you moved each week, and your best set in every exercise, with the most you could lift once.",
       },
       {
-        es: "No hace falta apuntar nada aparte: sale solo de los entrenamientos que vas marcando. La racha y el resumen de la semana los tienes en Hoy sin pagar nada; esta vista completa es parte de Pro.",
-        en: "There is nothing extra to write down: it comes straight out of the workouts you tick off. Your streak and the week's summary are on Today at no cost; this full view is part of Pro.",
+        es: "No hace falta apuntar nada aparte: sale solo de los entrenamientos que vas marcando. La racha y el resumen de la semana los tienes también en Hoy.",
+        en: "There is nothing extra to write down: it comes straight out of the workouts you tick off. Your streak and the week's summary are on Today too.",
       },
     ],
   },
@@ -137,8 +137,8 @@ export const GUIDE: Record<GuideTopic, Topic> = {
         en: "Over thirteen hundred exercises, which you can search by name, filter by muscle and kit, or reach by tapping the muscle straight on a map of the body.",
       },
       {
-        es: "Cada ficha trae la animación del movimiento, qué músculo entrena de verdad y los pasos de la técnica. Es gratis y está entero: sirve tanto para aprender un ejercicio como para buscar con qué cambiarlo.",
-        en: "Each card carries the movement animation, the muscle it really trains and the technique steps. It is free and complete: use it to learn a lift, or to find something to replace it with.",
+        es: "Cada ficha trae la animación del movimiento, qué músculo entrena de verdad y los pasos de la técnica. Sirve tanto para aprender un ejercicio como para buscar con qué cambiarlo.",
+        en: "Each card carries the movement animation, the muscle it really trains and the technique steps. Use it to learn a lift, or to find something to replace it with.",
       },
     ],
   },

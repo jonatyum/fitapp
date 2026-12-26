@@ -240,7 +240,7 @@ function PasswordSection({ user }: { user: User }) {
  */
 function DeleteAccountDialog({ user, onClose }: { user: User; onClose: () => void }) {
   const { t } = useI18n();
-  const { deleteAccount } = useAuth();
+  const { deleteAccount, paidPlans } = useAuth();
   const { toast } = useToast();
   const id = useId();
 
@@ -286,7 +286,7 @@ function DeleteAccountDialog({ user, onClose }: { user: User; onClose: () => voi
     >
       <form id={`${id}-form`} className="settings-form" onSubmit={submit}>
         <p>{t("settingsDeleteLead")}</p>
-        <p className="hint">{t("settingsDeleteKeeps")}</p>
+        {paidPlans && <p className="hint">{t("settingsDeleteKeeps")}</p>}
 
         <div className="field">
           <label className="field-label" htmlFor={`${id}-confirm`}>

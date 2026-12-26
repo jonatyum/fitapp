@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { guideInvite, markGuideSeen } from "../guide";
+import { useAuth } from "../auth/AuthContext";
 import { useI18n } from "../i18n/I18nContext";
 import { navigate } from "../router";
-import { PATHS } from "../routes";
+import { PATHS, guideTopics } from "../routes";
 import { Icon } from "./ui/Icon";
 
 /**
@@ -14,6 +15,7 @@ import { Icon } from "./ui/Icon";
  */
 export function GuideInvite() {
   const { t } = useI18n();
+  const { paidPlans } = useAuth();
   const [kind, setKind] = useState(guideInvite);
 
   if (!kind) return null;
@@ -29,7 +31,7 @@ export function GuideInvite() {
         <Icon name="book" size={18} />
         {t(kind === "first" ? "guideInviteTitle" : "guideUpdatedTitle")}
       </h2>
-      <p>{t(kind === "first" ? "guideInviteText" : "guideUpdatedText")}</p>
+      <p>{t(kind === "first" ? "guideInviteText" : "guideUpdatedText", { n: guideTopics(paidPlans).length })}</p>
       <div className="guide-invite-actions">
         <button
           className="btn primary"

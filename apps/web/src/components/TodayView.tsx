@@ -55,7 +55,7 @@ export function TodayView({
   onSignIn: () => void;
 }) {
   const { t, tv, lang } = useI18n();
-  const { user, ready } = useAuth();
+  const { user, ready, paidPlans } = useAuth();
 
   const [routine, setRoutine] = useState<Routine | null>(null);
   const [summary, setSummary] = useState<StatsSummary | null>(null);
@@ -226,7 +226,7 @@ export function TodayView({
         </>
       )}
 
-      {paywall && <PaywallDialog trigger={paywall} onClose={() => setPaywall(null)} />}
+      {paidPlans && paywall && <PaywallDialog trigger={paywall} onClose={() => setPaywall(null)} />}
     </div>
   );
 }

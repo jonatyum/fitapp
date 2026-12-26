@@ -20,12 +20,12 @@ const LINKS: {
 
 export function MeView({ onSignIn }: { onSignIn: () => void }) {
   const { t } = useI18n();
-  const { user, logout } = useAuth();
+  const { user, logout, paidPlans } = useAuth();
   const [broken, setBroken] = useState(false);
 
   const links = (
     <ul className="linklist">
-      {LINKS.map((l) => (
+      {LINKS.filter((l) => l.view !== "billing" || paidPlans).map((l) => (
         <li key={l.view}>
           <button className="linkrow" onClick={() => navigate(PATHS[l.view])}>
             <Icon name={l.icon} size={20} />

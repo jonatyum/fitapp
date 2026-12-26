@@ -5,8 +5,8 @@ name: Deploy web to GitHub Pages
 #   - Settings → Pages → Source = "GitHub Actions"
 #   - Settings → Secrets and variables → Actions → Variables:
 #       VITE_API_URL = https://<your-render-service>.onrender.com
-#   - Settings → Pages → Custom domain = chamani.jonatyum.com, with a
-#     CNAME chamani → jonatyum.github.io in Cloudflare (DNS only).
+#   - Settings → Pages → Custom domain = unamas.jonatyum.com, with a
+#     CNAME unamas → jonatyum.github.io in Cloudflare (DNS only).
 on:
   push:
     branches: [main]

@@ -2,7 +2,7 @@ import type { FastifyInstance } from "fastify";
 import { prisma } from "../db.js";
 import { requireAuth, userId } from "../auth.js";
 import { requireAdmin } from "../roles.js";
-import { FREE, PLANS, formatAmount, planByCode } from "./plans.js";
+import { FREE, PAID_PLANS, PLANS, formatAmount, planByCode } from "./plans.js";
 import { defaultProvider, providerById, providerSummary } from "./providers.js";
 import { activateFromPayment, entitlementFor, newReference } from "./subscriptions.js";
 import { WebhookVerificationError, isProviderId, type Charge } from "./types.js";
@@ -100,6 +100,8 @@ export async function registerBilling(app: FastifyInstance) {
     "/billing/checkout",
     auth,
     async (req, reply) => {
+      if (!PAID_PLANS) return reply.code(403).send({ error: "paid_plans_disabled" });
+
       const planCode = req.body?.planCode ?? "";
       const plan = planByCode(planCode);
       if (!plan || plan.code === FREE) {

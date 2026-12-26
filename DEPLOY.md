@@ -149,7 +149,7 @@ En **Google Cloud Console → Credenciales → tu OAuth client → Orígenes
 autorizados de JavaScript** añade el dominio desde el que se sirve el web:
 
 ```
-https://chamani.jonatyum.com
+https://unamas.jonatyum.com
 ```
 
 (y mantén `http://localhost:5174` para desarrollo). Sin barra final y sin ruta.
@@ -229,6 +229,7 @@ Variables en Render (ver `.env.example`):
 | `QR_IMAGE_URL` | URL de la imagen del QR (opcional) |
 | `CLOSED_BETA` | `1` deja la app entera detrás de una sesión de Google. Sin `GOOGLE_CLIENT_ID`, el arranque falla en producción en vez de servir una puerta que no abre |
 | `ALLOWED_EMAILS` | **semilla** de la lista de accesos, separada por comas: en cada arranque se añaden a `allowed_emails` (nunca se borra nada). A partir de ahí la lista se gestiona desde `/admin` → Accesos. Los correos de `ADMIN_EMAILS` entran también en la semilla, para que quien reparte accesos pueda entrar a repartirlos |
+| `PAID_PLANS` | `1` activa los planes de pago. Vacío = la app es gratis: se oculta todo lo relativo al cobro, el progreso completo queda abierto y `/billing/checkout` responde 403 |
 | `ADMIN_EMAILS` | **semilla** de administradores, separados por comas: en cada arranque asciende esas cuentas al rol `admin`. A partir de ahí manda la columna `role` y los admins se gestionan desde el panel (`/admin`). Nunca degrada a nadie |
 
 Si faltan las dos obligatorias, la pantalla de planes no ofrece ningún medio de

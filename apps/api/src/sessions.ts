@@ -2,6 +2,7 @@ import type { FastifyInstance } from "fastify";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "./db.js";
 import { requireAuth, userId } from "./auth.js";
+import { PAID_PLANS } from "./billing/plans.js";
 import { entitlementFor, requirePro } from "./billing/subscriptions.js";
 
 interface SetInput {
@@ -180,7 +181,7 @@ export function registerSessions(app: FastifyInstance) {
     return {
       // El paywall contextual vive en la home y necesita saber a quién no
       // molestar; traerlo aquí ahorra una vuelta entera al servidor.
-      isPro: entitlement.isPro,
+      isPro: !PAID_PLANS || entitlement.isPro,
       totalSessions: dates.length,
       sessionsThisWeek: week.length,
       weekVolume: week.reduce((v, s) => v + volumeOf(s.sets), 0),
