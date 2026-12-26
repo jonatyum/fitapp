@@ -56,7 +56,7 @@ export const calculatorOf = (path: string): CalculatorId | null =>
 /**
  * Los temas del recorrido, en el orden del viaje real —crear, ajustar,
  * entrenar, ver que sirve—, no en el de la barra de pestañas: la guía cuenta
- * cómo se usa Chamani, no dónde están los botones.
+ * cómo se usa Una Más, no dónde están los botones.
  */
 export const GUIDE_TOPICS = [
   "today",

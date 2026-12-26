@@ -36,6 +36,21 @@ a { color: var(--brand-text); text-underline-offset: 2px; }
 
 h1, h2, h3, h4 { text-wrap: balance; }
 
+.stat-value, .plan-price, .result-value, .rank-value, .setnum, .exrow-dose { font-variant-numeric: tabular-nums; }
+
+.display-heading {
+  width: 100%;
+  font-size: var(--text-display);
+  font-weight: var(--weight-black);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.display-heading.sm { font-size: var(--text-display-sm); }
+.display-text { display: block; }
+.display-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+
+.guide > h1:not(.display-heading) { font-size: var(--text-display-sm); font-weight: var(--weight-black); line-height: var(--leading-tight); }
+
 ::placeholder { color: var(--text-placeholder); opacity: 1; }
 
 ::selection { background: var(--brand-soft); color: var(--brand-text); }
@@ -131,12 +146,10 @@ h1, h2, h3, h4 { text-wrap: balance; }
 }
 
 .section-label {
-  font-size: var(--text-2xs);
+  font-size: var(--text-lg);
   font-weight: var(--weight-bold);
   line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
-  color: var(--text-3);
+  color: var(--text);
   margin-block: var(--space-5) var(--space-3);
 }
 

@@ -68,11 +68,11 @@ export const auth: Record<Lang, Record<AuthKey, string>> = {
     errGoogle: "Google sign-in failed. Try again.",
     errGoogleUnverified: "That Google account has no verified email address.",
     errNotAllowed: "That email doesn't have an invite yet.",
-    errPasswordDisabled: "Chamani is invite-only right now. Sign in with Google.",
+    errPasswordDisabled: "Una Más is invite-only right now. Sign in with Google.",
     gateBadge: "Invite-only beta",
     gateTitle: "Your training plan, week by week",
     gateSubtitle:
-      "Chamani builds your routine around the equipment you have, logs your sets and shows you how you're progressing.",
+      "Una Más builds your routine around the equipment you have, logs your sets and shows you how you're progressing.",
     gateAccountHint: "Sign in with the email we invited.",
     gateCantSignIn: "I can't get in",
     gateFeaturePlan: "A weekly plan with whatever equipment you have",
@@ -81,14 +81,14 @@ export const auth: Record<Lang, Record<AuthKey, string>> = {
     gateDataNote: "We only store your name and your Google email.",
     noInviteTitle: "You don't have an invite yet",
     noInviteLead:
-      "Nothing is broken and there's nothing wrong with your account. Chamani is in closed testing and, for now, only the emails we've invited one by one can get in.",
+      "Nothing is broken and there's nothing wrong with your account. Una Más is in closed testing and, for now, only the emails we've invited one by one can get in.",
     noInviteBlocked:
       "If Google showed you an \"access blocked\" screen, that's the same thing: that email isn't on the list yet.",
     noInviteAccounts:
       "Using more than one Google account? Make sure you're signing in with the one we invited.",
     noInviteAsk: "Ask for an invite on WhatsApp",
     noInviteAskHint: "Tell us your Google email. We add accounts by hand, so it can take a day.",
-    noInviteMessage: "Hi, I'd like to try Chamani. My Google email is:",
+    noInviteMessage: "Hi, I'd like to try Una Más. My Google email is:",
     privacyLink: "Privacy policy",
   },
   es: {
@@ -115,11 +115,11 @@ export const auth: Record<Lang, Record<AuthKey, string>> = {
     errGoogle: "No se pudo iniciar sesión con Google. Inténtalo de nuevo.",
     errGoogleUnverified: "Esa cuenta de Google no tiene un correo verificado.",
     errNotAllowed: "Ese correo aún no tiene invitación.",
-    errPasswordDisabled: "Chamani está por invitación. Entra con Google.",
+    errPasswordDisabled: "Una Más está por invitación. Entra con Google.",
     gateBadge: "Beta por invitación",
     gateTitle: "Tu plan de entrenamiento, semana a semana",
     gateSubtitle:
-      "Chamani arma tu rutina con el equipo que tienes, registra tus series y te enseña cómo avanzas.",
+      "Una Más arma tu rutina con el equipo que tienes, registra tus series y te enseña cómo avanzas.",
     gateAccountHint: "Entra con el correo con el que te invitamos.",
     gateCantSignIn: "No puedo entrar",
     gateFeaturePlan: "Un plan semanal con el equipo que tengas",
@@ -128,7 +128,7 @@ export const auth: Record<Lang, Record<AuthKey, string>> = {
     gateDataNote: "Solo guardamos tu nombre y tu correo de Google.",
     noInviteTitle: "Todavía no tienes invitación",
     noInviteLead:
-      "No es un fallo tuyo ni de tu cuenta. Chamani está en pruebas cerradas y por ahora solo entran los correos que hemos invitado uno a uno.",
+      "No es un fallo tuyo ni de tu cuenta. Una Más está en pruebas cerradas y por ahora solo entran los correos que hemos invitado uno a uno.",
     noInviteBlocked:
       "Si Google te mostró una pantalla de «acceso bloqueado», es lo mismo: ese correo aún no está en la lista.",
     noInviteAccounts:
@@ -136,7 +136,7 @@ export const auth: Record<Lang, Record<AuthKey, string>> = {
     noInviteAsk: "Pedir invitación por WhatsApp",
     noInviteAskHint:
       "Dinos tu correo de Google. Damos de alta a mano, así que puede tardar un día.",
-    noInviteMessage: "Hola, quiero probar Chamani. Mi correo de Google es:",
+    noInviteMessage: "Hola, quiero probar Una Más. Mi correo de Google es:",
     privacyLink: "Política de privacidad",
   },
 };

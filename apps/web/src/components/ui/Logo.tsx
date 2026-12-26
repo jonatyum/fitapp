@@ -1,45 +1,33 @@
-/**
- * "El escalón andino": pirámide escalonada simétrica que lee como montaña
- * (Illimani), motivo escalonado del aguayo y gráfica de progreso.
- * Esquinas vivas a propósito: sin `rx`.
- */
 export function LogoMark({ size = 24, ...rest }: { size?: number } & React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 32 32"
-      fill="currentColor"
+      fill="none"
+      strokeWidth={3.2}
+      strokeLinecap="round"
       aria-hidden="true"
       focusable="false"
       {...rest}
     >
-      <path d="M2 27 V22 H7 V17 H11 V12 H14 V5 H18 V12 H21 V17 H25 V22 H30 V27 Z" />
+      <path className="mark-stroke" stroke="currentColor" d="M6 5 C5.6 12 6.6 20 6 27" />
+      <path className="mark-stroke" stroke="currentColor" d="M12.8 4.5 C13.3 12 12.3 20 12.8 27" />
+      <path className="mark-stroke" stroke="currentColor" d="M19.6 5 C19.1 12 20.1 20 19.6 27.5" />
+      <path className="mark-stroke" stroke="currentColor" d="M26.4 4.5 C26.9 12 25.9 20 26.4 27" />
+      <path className="mark-stroke mark-last" d="M2 21.5 C10 18.5 21 14.5 30 10" />
     </svg>
   );
 }
 
-/**
- * Wordmark. El punto de la `i` final es un cuadrado sólido de marca, así que
- * la letra se escribe con la i sin punto (U+0131) y el cuadrado se dibuja.
- */
 export function Wordmark() {
-  return (
-    <span className="brand-word">
-      chaman
-      <span className="brand-i" aria-hidden="true">
-        {"ı"}
-      </span>
-      <span className="sr-only">i</span>
-    </span>
-  );
+  return <span className="brand-word">una más</span>;
 }
 
-/** Lockup completo: marca 24 + wordmark. Visible en todos los anchos. */
 export function Logo() {
   return (
     <span className="brand">
-      <LogoMark className="brand-logo" size={24} />
+      <LogoMark className="brand-logo" size={28} />
       <Wordmark />
     </span>
   );

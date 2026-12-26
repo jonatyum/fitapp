@@ -9,6 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/onest": "^6.0.0",
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
     "react": "^18.3.1",
     "react-body-highlighter": "^2.0.5",
     "react-dom": "^18.3.1"

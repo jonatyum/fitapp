@@ -7,7 +7,9 @@ import { GoogleButton } from "./GoogleButton";
 import { LanguageMenu } from "./LanguageMenu";
 import { Dialog } from "./ui/Dialog";
 import { Icon } from "./ui/Icon";
-import { LogoMark, Wordmark } from "./ui/Logo";
+import { Logo } from "./ui/Logo";
+import { DisplayHeading } from "./ui/DisplayHeading";
+import { TallyMural } from "./ui/TallyMural";
 import { useTheme } from "../theme";
 
 const ERROR_KEY: Record<string, UIKey> = {
@@ -63,6 +65,7 @@ export function GateView() {
   return (
     <div className="gate">
       <div className="gate-tools">
+        <Logo />
         <LanguageMenu />
         <button
           type="button"
@@ -75,17 +78,14 @@ export function GateView() {
       </div>
 
       <main className="gate-main">
-        <span className="gate-brand">
-          <LogoMark size={48} />
-          <Wordmark />
-        </span>
+        <TallyMural />
 
         <span className="gate-badge">
           <Icon name="lock" size={14} />
           {t("gateBadge")}
         </span>
 
-        <h1 className="gate-title">{t("gateTitle")}</h1>
+        <DisplayHeading text={t("gateTitle")} />
         <p className="gate-lead">{t("gateSubtitle")}</p>
 
         <div className="gate-cta">

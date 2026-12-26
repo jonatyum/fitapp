@@ -9,8 +9,13 @@
   /* Por debajo de 480 no cabe junto al lockup; la barra de filtros cubre la
      búsqueda a ese ancho. */
   .topbar .searchbox { display: block; }
+  .topbar-actions { gap: var(--space-1); }
+  .topbar-actions .btn.sm { padding-inline: var(--space-3); }
+  .brand { flex-shrink: 0; }
   .filterbar .searchbox { display: none; }
 
+  .today-stats { grid-template-columns: 2fr 1fr 1.4fr; }
+  .today-stats .streak { grid-column: auto; }
   .stat-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .wizard-actions { flex-direction: row; flex-wrap: wrap; }
   .wizard-actions .btn.primary { margin-left: auto; }
@@ -102,19 +107,15 @@
 
   .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
   .t-h1 { font-size: var(--text-4xl); }
-}
 
-/* Punto de la i del wordmark: cuadrado sólido de marca. */
-.brand-i { position: relative; display: inline-block; user-select: none; }
-.brand-i::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -0.30em;
-  width: 0.17em;
-  height: 0.17em;
-  transform: translateX(-50%);
-  background: var(--brand);
+  .hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+    margin-inline: -120px;
+    padding: var(--space-12);
+  }
+  .hero .mural { max-width: 320px; max-height: none; }
 }
 
 /* Variantes de estado vacío. Las tres SIEMPRE ofrecen una salida. */
@@ -126,14 +127,7 @@
 .empty.locked .badge { align-self: center; }
 
 @media (min-width: 768px) {
-  /* La columna se centra en la pantalla: es lo que se espera de un acceso, y
-     no hay capturas de producto que enseñar al lado sin inventarlas. */
-  .gate-main {
-    justify-content: center;
-    min-height: calc(100dvh - var(--space-16));
-    padding-block: var(--space-8);
-  }
-  .gate-title { font-size: var(--text-3xl); }
+  .gate-main { padding-block: var(--space-10) var(--space-8); }
 }
 
 @media (min-width: 480px) {

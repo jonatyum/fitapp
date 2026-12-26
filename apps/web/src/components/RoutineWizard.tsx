@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { apiGenerateRoutine, apiSaveRoutine } from "../api";
 import { useAuth } from "../auth/AuthContext";
 import { useI18n } from "../i18n/I18nContext";
@@ -23,7 +23,10 @@ import type {
 } from "../types";
 import { DayCard, type DayExercise } from "./DayCard";
 import { ExerciseSwap } from "./ExerciseSwap";
+import { gsap, reducedMotion, useGSAP } from "../motion";
 import { Icon, type IconName } from "./ui/Icon";
+import { DisplayHeading } from "./ui/DisplayHeading";
+import { Tally } from "./ui/Tally";
 
 const DAY_CHOICES = [2, 3, 4, 5, 6];
 
@@ -45,6 +48,7 @@ const EQUIPMENT_CHOICES = [
 
 type Step = "place" | "goal" | "days" | "level" | "equipment" | "preview";
 const ORDER: Step[] = ["place", "goal", "days", "level", "equipment", "preview"];
+const QUESTION_COUNT = ORDER.length - 1;
 
 /**
  * Asked first, because it decides everything downstream: at home the generator
@@ -177,12 +181,32 @@ export function RoutineWizard({
     save();
   };
 
+  const root = useRef<HTMLDivElement>(null);
+  useGSAP(
+    () => {
+      const options = gsap.utils.toArray(".choice, .chip");
+      if (!options.length || reducedMotion()) return;
+      gsap.fromTo(
+        options,
+        { x: 48 },
+        {
+          x: 0,
+          duration: 0.4,
+          ease: "power4.out",
+          stagger: { amount: 0.16 },
+          clearProps: "transform",
+        },
+      );
+    },
+    { scope: root, dependencies: [step] },
+  );
+
   const stepIndex = ORDER.indexOf(step);
   const goBack = () =>
     stepIndex === 0 ? onCancel() : setStep(ORDER[stepIndex - 1]);
 
   return (
-    <div className="wizard">
+    <div className="wizard" ref={root}>
       <h1 className="sr-only">{t("newRoutine")}</h1>
 
       <div className="wizard-head">
@@ -190,16 +214,12 @@ export function RoutineWizard({
           <Icon name="chevron-left" size={18} />
           {t("back")}
         </button>
-        <div className="wizard-dots">
-          {ORDER.map((s, i) => (
-            <span key={s} className={`dot ${i <= stepIndex ? "on" : ""}`} />
-          ))}
-        </div>
+        <Tally total={QUESTION_COUNT} done={stepIndex} />
       </div>
 
       {step === "place" && (
         <fieldset className="wizard-step">
-          <legend>{t("wizPlace")}</legend>
+          <DisplayHeading as="legend" small text={t("wizPlace")} />
           <div className="choice-grid">
             {PLACES.map((opt) => (
               <button
@@ -228,7 +248,7 @@ export function RoutineWizard({
 
       {step === "goal" && (
         <fieldset className="wizard-step">
-          <legend>{t("wizGoal")}</legend>
+          <DisplayHeading as="legend" small text={t("wizGoal")} />
           <div className="choice-grid">
             {GOALS.map((g) => (
               <button
@@ -250,7 +270,7 @@ export function RoutineWizard({
 
       {step === "days" && (
         <fieldset className="wizard-step">
-          <legend>{t("wizDays")}</legend>
+          <DisplayHeading as="legend" small text={t("wizDays")} />
           <div className="choice-row">
             {DAY_CHOICES.map((d) => (
               <button
@@ -272,7 +292,7 @@ export function RoutineWizard({
 
       {step === "level" && (
         <fieldset className="wizard-step">
-          <legend>{t("wizLevel")}</legend>
+          <DisplayHeading as="legend" small text={t("wizLevel")} />
           <div className="choice-grid">
             {LEVELS.map((l) => (
               <button
@@ -294,7 +314,7 @@ export function RoutineWizard({
 
       {step === "equipment" && (
         <fieldset className="wizard-step">
-          <legend>{t("wizEquipment")}</legend>
+          <DisplayHeading as="legend" small text={t("wizEquipment")} />
           <p className="hint">{t(place === "home" ? "equipmentHintHome" : "equipmentHint")}</p>
           <div className="check-grid">
             {choices.map((e) => (

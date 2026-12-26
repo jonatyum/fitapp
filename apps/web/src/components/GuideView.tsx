@@ -6,6 +6,7 @@ import { navigate, usePath } from "../router";
 import { GUIDE_TOPICS, guidePath, guideTopicOf } from "../routes";
 import { GuideStep } from "./GuideStep";
 import { Icon } from "./ui/Icon";
+import { DisplayHeading } from "./ui/DisplayHeading";
 
 export function GuideView() {
   const { t, lang } = useI18n();
@@ -19,7 +20,7 @@ export function GuideView() {
 
   return (
     <div className="guide">
-      <h1>{t("guideTitle")}</h1>
+      <DisplayHeading small text={t("guideTitle")} />
       <p className="guide-lead">{t("guideLead")}</p>
 
       <button

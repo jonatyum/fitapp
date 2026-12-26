@@ -10,9 +10,14 @@ import { PaywallDialog } from "./PaywallDialog";
 import type { Routine, RoutineDay, StatsSummary, WorkoutSession } from "../types";
 import { GuideInvite } from "./GuideInvite";
 import { Icon } from "./ui/Icon";
+import { DisplayHeading } from "./ui/DisplayHeading";
+import { Tally } from "./ui/Tally";
+import { TallyMural } from "./ui/TallyMural";
 
 /** Trabajo por serie, aparte del descanso prescrito. Sostiene un "≈", no más. */
 const SET_WORK_SEC = 45;
+
+const STREAK_GROUP = 5;
 
 // Descansos entre series, no después de la última: contarlos todos añadía casi
 // un cuarto de hora de gimnasio imaginario.
@@ -119,15 +124,19 @@ export function TodayView({
     return (
       <div className="today">
         <section className="hero">
-          <h1>{t("todayHeroTitle")}</h1>
-          <p>{user ? t("todayNoPlanText") : t("todayHeroText")}</p>
-          <button className="btn primary lg block" onClick={() => navigate(PATHS.wizard)}>
-            <Icon name="sparkle" size={20} />
-            {t("todayHeroCta")}
-          </button>
-          <button className="btn ghost block" onClick={() => navigate(PATHS.exercises)}>
-            {t("todayExplore")}
-          </button>
+          <div className="hero-copy">
+            <DisplayHeading text={t("todayHeroTitle")} />
+            <p>{user ? t("todayNoPlanText") : t("todayHeroText")}</p>
+            <div className="hero-actions">
+              <button className="btn primary lg" onClick={() => navigate(PATHS.wizard)}>
+                {t("todayHeroCta")}
+              </button>
+              <button className="btn ghost lg" onClick={() => navigate(PATHS.exercises)}>
+                {t("todayExplore")}
+              </button>
+            </div>
+          </div>
+          <TallyMural />
         </section>
 
         <GuideInvite />
@@ -159,7 +168,7 @@ export function TodayView({
           <Icon name={doneToday ? "check-circle" : "calendar"} size={14} />
           {doneToday ? t("todayDone") : t("todayNext")}
         </span>
-        <h2>{tDayLabel(day.label, lang)}</h2>
+        <DisplayHeading as="h2" text={tDayLabel(day.label, lang)} />
         <div className="daycard-focus">
           {day.focus.map((f) => (
             <span key={f} className="badge soft">
@@ -187,12 +196,16 @@ export function TodayView({
       {summary && (
         <>
           <div className="today-stats">
-            <div className="stat">
+            <div className="stat streak">
               <span className="stat-value">
                 <Icon name="flame" size={20} />
                 {summary.streakWeeks}
               </span>
               <span className="stat-label">{t("statStreak")}</span>
+              <Tally
+                total={Math.max(STREAK_GROUP, summary.streakWeeks)}
+                done={summary.streakWeeks}
+              />
             </div>
             <div className="stat">
               <span className="stat-value">{summary.sessionsThisWeek}</span>

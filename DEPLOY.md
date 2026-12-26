@@ -162,7 +162,7 @@ esté en esa lista ve una pantalla de Google —`Error 403: access_denied`— qu
 **nunca llega a la app**: el callback del botón no se dispara. Por eso el enlace
 «No puedo entrar» de la pantalla de acceso está siempre visible — es lo único
 que recupera a quien vio esa pantalla — y por eso existe `ALLOWED_EMAILS`, que
-sí produce un rechazo explicado dentro de Chamani cuando se usa.
+sí produce un rechazo explicado dentro de Una Más cuando se usa.
 
 ---
 
