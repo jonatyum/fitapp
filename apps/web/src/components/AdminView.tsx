@@ -51,10 +51,12 @@ type Pending =
 
 export function AdminView() {
   const { t, lang } = useI18n();
-  const { user } = useAuth();
+  const { user, paidPlans } = useAuth();
   const { toast } = useToast();
 
-  const [tab, setTab] = useState<"payments" | "users" | "invites">("payments");
+  const [tab, setTab] = useState<"payments" | "users" | "invites">(
+    paidPlans ? "payments" : "users",
+  );
   const [onlyQueue, setOnlyQueue] = useState(true);
   const [q, setQ] = useState("");
   const [payments, setPayments] = useState<AdminPayment[]>([]);
@@ -169,14 +171,16 @@ export function AdminView() {
       <h1>{t("adminTitle")}</h1>
 
       <div className="viewswitch" role="group" aria-label={t("adminTitle")}>
-        <button
-          className="switch-opt"
-          aria-pressed={tab === "payments"}
-          onClick={() => setTab("payments")}
-        >
-          <Icon name="credit-card" size={16} />
-          {t("adminPayments")}
-        </button>
+        {paidPlans && (
+          <button
+            className="switch-opt"
+            aria-pressed={tab === "payments"}
+            onClick={() => setTab("payments")}
+          >
+            <Icon name="credit-card" size={16} />
+            {t("adminPayments")}
+          </button>
+        )}
         <button
           className="switch-opt"
           aria-pressed={tab === "users"}
@@ -288,7 +292,7 @@ export function AdminView() {
                 <div className="adminrow-head">
                   <strong>{u.name}</strong>
                   {isAdmin && <span className="badge brand">{t("adminRoleAdmin")}</span>}
-                  {u.entitlement.isPro && (
+                  {paidPlans && u.entitlement.isPro && (
                     <span className="badge accent">
                       <Icon name="sparkle" size={12} />
                       {t("planProName")}

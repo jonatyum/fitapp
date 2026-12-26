@@ -297,6 +297,16 @@
   flex: 0 0 auto;
   font-variant-numeric: tabular-nums;
 }
+.exrow:has(.exrow-dose) { flex-wrap: wrap; row-gap: var(--space-1); }
+.exrow:has(.exrow-dose) .exrow-main { flex-basis: calc(100% - 46px - var(--space-3)); }
+.exrow:has(.exrow-dose) .exrow-dose {
+  flex: 1 0 100%;
+  flex-flow: row wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  padding-left: calc(46px + var(--space-3));
+}
+.exrow-dose > * { white-space: nowrap; }
 .exrow-dose strong { font-size: var(--text-base); font-weight: var(--weight-bold); }
 .exrow-dose small { font-size: var(--text-2xs); color: var(--text-3); }
 
@@ -490,6 +500,7 @@
 /* Semana sin volumen: barra plana y de otro color, no solo ausencia. */
 .chart-bar.flat { background: var(--border-strong); }
 .chart-x { font-size: var(--text-2xs); color: var(--text-3); white-space: nowrap; }
+.chart-col:nth-last-child(even) .chart-x { visibility: hidden; }
 
 .ranklist,
 .historylist { display: flex; flex-direction: column; }
@@ -525,9 +536,6 @@
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
   text-transform: capitalize;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .rank-main small { font-size: var(--text-xs); color: var(--text-3); }
 .rank-value {

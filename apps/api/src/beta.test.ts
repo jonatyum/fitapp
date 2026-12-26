@@ -173,6 +173,7 @@ describe("closed beta", () => {
       googleClientId: "test-client-id",
       closedBeta: true,
       passwordAuth: false,
+      paidPlans: false,
     });
   });
 });

@@ -33,6 +33,7 @@ interface AuthValue {
   closedBeta: boolean;
   /** the email + password form is offered at all */
   passwordAuth: boolean;
+  paidPlans: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string, name: string) => Promise<void>;
   loginWithGoogle: (credential: string) => Promise<void>;
@@ -127,6 +128,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       googleClientId: config?.googleClientId ?? null,
       closedBeta: config?.closedBeta ?? true,
       passwordAuth: config?.passwordAuth ?? false,
+      paidPlans: config?.paidPlans ?? false,
       login,
       register,
       loginWithGoogle,

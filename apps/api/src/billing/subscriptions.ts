@@ -2,7 +2,7 @@ import { randomInt } from "node:crypto";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { prisma } from "../db.js";
 import { userId } from "../auth.js";
-import { FREE, isProPlan, planByCode } from "./plans.js";
+import { FREE, PAID_PLANS, isProPlan, planByCode } from "./plans.js";
 
 /** No I/O/0/1: a reference gets read out loud over the phone and WhatsApp. */
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -140,6 +140,7 @@ export async function activateFromPayment(
  * its upgrade prompt off that distinction.
  */
 export async function requirePro(req: FastifyRequest, reply: FastifyReply) {
+  if (!PAID_PLANS) return;
   const entitlement = await entitlementFor(userId(req));
   if (!entitlement.isPro) {
     return reply.code(402).send({ error: "pro_required", plan: entitlement.planCode });

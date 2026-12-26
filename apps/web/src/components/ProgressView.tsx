@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, apiDeleteSession, apiSessions, apiStats, mediaUrl } from "../api";
+import { useAuth } from "../auth/AuthContext";
 import { useI18n } from "../i18n/I18nContext";
 import { tDayLabel } from "../i18n/plan";
 import { translateName } from "../i18n/translateName";
@@ -18,6 +19,7 @@ const compact = (n: number, lang: string) =>
 
 export function ProgressView({ onSeePlans }: { onSeePlans: () => void }) {
   const { t, lang } = useI18n();
+  const { paidPlans } = useAuth();
   const [stats, setStats] = useState<Stats | null>(null);
   const [sessions, setSessions] = useState<WorkoutSession[]>([]);
   const [loading, setLoading] = useState(true);
@@ -83,7 +85,11 @@ export function ProgressView({ onSeePlans }: { onSeePlans: () => void }) {
     return (
       <>
         {heading}
-        <ProOnly onSeePlans={onSeePlans} />
+        {paidPlans ? (
+          <ProOnly onSeePlans={onSeePlans} />
+        ) : (
+          <p className="status error">{t("loadError")}</p>
+        )}
       </>
     );
   }
@@ -218,7 +224,7 @@ export function ProgressView({ onSeePlans }: { onSeePlans: () => void }) {
                 {compact(s.volume ?? 0, lang)} {t("weightCol")}
               </span>
               <button
-                className="btn icon ghost sm"
+                className="btn icon ghost"
                 onClick={() => setPendingDelete(s.id)}
                 aria-label={t("delete")}
                 title={t("delete")}

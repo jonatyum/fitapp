@@ -76,6 +76,7 @@ export interface AuthConfig {
   googleClientId: string | null;
   closedBeta: boolean;
   passwordAuth: boolean;
+  paidPlans?: boolean;
 }
 
 // ── Authenticated calls ────────────────────────────────────────────────────

@@ -47,7 +47,7 @@ const TAB_OF: Partial<Record<View, View>> = { wizard: "routine", workout: "routi
 export function App() {
   const { t, lang } = useI18n();
   const { theme, toggle } = useTheme();
-  const { user, ready } = useAuth();
+  const { user, ready, paidPlans } = useAuth();
 
   const [meta, setMeta] = useState<Meta | null>(null);
   const [counts, setCounts] = useState<Record<string, number>>({});
@@ -71,13 +71,14 @@ export function App() {
     // Los ajustes son de una cuenta: sin sesión, "Yo" es donde se crea.
     else if (view === "settings" && ready && !user) navigate(PATHS.me, { replace: true });
     else if (view === "calculators" && ready && !user) navigate(PATHS.me, { replace: true });
+    else if (view === "billing" && ready && !paidPlans) navigate(PATHS.today, { replace: true });
     // /admin no está enlazada en ningún sitio salvo en "Yo" y sólo para quien
     // tiene el rol; entrar a mano sin él devuelve a Hoy. La autorización de
     // verdad la hace el API en cada petición.
     else if (view === "admin" && ready && user?.role !== "admin") {
       navigate(PATHS.today, { replace: true });
     }
-  }, [path, view, workout, ready, user]);
+  }, [path, view, workout, ready, user, paidPlans]);
 
   const [q, setQ] = useState("");
   const [filters, setFilters] = useState<FilterState>({
@@ -325,7 +326,7 @@ export function App() {
           </div>
         )}
 
-        {view === "billing" && (
+        {view === "billing" && paidPlans && (
           <div className="container narrow">
             <PlansView onSignIn={() => setAuthOpen(true)} />
           </div>

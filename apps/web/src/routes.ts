@@ -72,6 +72,9 @@ export const GUIDE_TOPICS = [
 
 export type GuideTopic = (typeof GUIDE_TOPICS)[number];
 
+export const guideTopics = (paidPlans: boolean): GuideTopic[] =>
+  GUIDE_TOPICS.filter((id) => id !== "pro" || paidPlans);
+
 export const guidePath = (id: GuideTopic) => `${PATHS.guide}/${id}`;
 
 export const guideTopicOf = (path: string): GuideTopic | null =>

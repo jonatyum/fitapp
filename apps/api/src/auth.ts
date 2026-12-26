@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { OAuth2Client } from "google-auth-library";
 import { prisma } from "./db.js";
 import { CLOSED_BETA, isAllowedEmail } from "./beta.js";
+import { PAID_PLANS } from "./billing/plans.js";
 
 declare module "@fastify/jwt" {
   interface FastifyJWT {
@@ -106,6 +107,7 @@ export async function registerAuth(app: FastifyInstance) {
     googleClientId: GOOGLE_CLIENT_ID,
     closedBeta: CLOSED_BETA,
     passwordAuth: !CLOSED_BETA,
+    paidPlans: PAID_PLANS,
   }));
 
   app.post<{ Body: { email?: string; password?: string; name?: string } }>(

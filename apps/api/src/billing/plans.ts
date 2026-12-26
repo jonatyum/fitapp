@@ -1,6 +1,8 @@
 import { prisma } from "../db.js";
 import type { PlanSpec } from "./types.js";
 
+export const PAID_PLANS = /^(1|true|yes)$/i.test(process.env.PAID_PLANS?.trim() ?? "");
+
 export const FREE = "free";
 export const PRO = "pro";
 export const PRO_QUARTER = "pro-quarter";

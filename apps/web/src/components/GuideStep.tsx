@@ -3,7 +3,7 @@ import { GUIDE } from "../i18n/guide";
 import { useI18n } from "../i18n/I18nContext";
 import { useAuth } from "../auth/AuthContext";
 import { navigate } from "../router";
-import { GUIDE_TOPICS, PATHS, guidePath, type GuideTopic, type View } from "../routes";
+import { PATHS, guidePath, guideTopics, type GuideTopic, type View } from "../routes";
 import { Icon, type IconName } from "./ui/Icon";
 
 /** Reutilizados de la navegación real: si una pestaña cambia de icono, la guía cambia sola. */
@@ -36,13 +36,14 @@ const TRY: Partial<Record<GuideTopic, { view: View; needsAuth?: boolean }>> = {
 
 export function GuideStep({ id }: { id: GuideTopic }) {
   const { t, lang } = useI18n();
-  const { user } = useAuth();
+  const { user, paidPlans } = useAuth();
   const heading = useRef<HTMLHeadingElement>(null);
 
   const topic = GUIDE[id];
-  const index = GUIDE_TOPICS.indexOf(id);
-  const previous = GUIDE_TOPICS[index - 1];
-  const next = GUIDE_TOPICS[index + 1];
+  const topics = guideTopics(paidPlans);
+  const index = topics.indexOf(id);
+  const previous = topics[index - 1];
+  const next = topics[index + 1];
   const destination = TRY[id];
 
   // Cambiar de paso cambia de ruta, y el router no anuncia nada: llevar el
@@ -61,7 +62,7 @@ export function GuideStep({ id }: { id: GuideTopic }) {
           {t("back")}
         </button>
         <p className="guide-progress t-num">
-          {t("guideStepOf", { n: String(index + 1), total: String(GUIDE_TOPICS.length) })}
+          {t("guideStepOf", { n: String(index + 1), total: String(topics.length) })}
         </p>
       </div>
 

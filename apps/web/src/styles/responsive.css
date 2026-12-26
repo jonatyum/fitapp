@@ -13,6 +13,18 @@
   .topbar-actions .btn.sm { padding-inline: var(--space-3); }
   .brand { flex-shrink: 0; }
   .filterbar .searchbox { display: none; }
+  .filterbar-toggle { padding-inline: var(--space-5); }
+
+  .exrow:has(.exrow-dose) { flex-wrap: nowrap; }
+  .exrow:has(.exrow-dose) .exrow-main { flex-basis: 0; }
+  .exrow:has(.exrow-dose) .exrow-dose {
+    flex: 0 0 auto;
+    flex-flow: column;
+    align-items: flex-end;
+    gap: 0;
+    padding-left: 0;
+  }
+  .chart-col:nth-last-child(even) .chart-x { visibility: visible; }
 
   .today-stats { grid-template-columns: 2fr 1fr 1.4fr; }
   .today-stats .streak { grid-column: auto; }
@@ -26,7 +38,7 @@
 @media (min-width: 768px) {
   :root { --gutter: var(--space-6); }
 
-  .app-main { padding-block: var(--space-6) var(--space-12); }
+  .app-main { padding-top: var(--space-6); }
 
   .lang-name { display: inline; }
 
@@ -52,7 +64,6 @@
 
   .toast-stack {
     inset-inline: auto var(--space-6);
-    bottom: var(--space-6);
     width: 380px;
   }
 
@@ -103,6 +114,8 @@
      las cinco pestañas con texto dejaban al buscador en 0px de ancho y
      empujaban el tema y la cuenta fuera de la pantalla. */
   .tabbar { display: none; }
+  .app-main { padding-bottom: var(--space-12); }
+  .toast-stack { bottom: var(--space-6); }
   .navtabs { display: flex; }
 
   .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
