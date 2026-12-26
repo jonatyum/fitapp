@@ -121,6 +121,8 @@
      - --scrim: velo del overlay. */
   --qr-paper: var(--white);
   --mark-accent: #F5B400;
+  --google-surface: #FFFFFF;
+  --google-border: var(--border-strong);
   --tally-last: #BA8000;
   --skeleton-sheen: rgba(255, 255, 255, 0.72);
   --scrim: rgba(28, 35, 64, 0.45);
@@ -193,6 +195,8 @@
 
   --qr-paper: var(--white);
   --mark-accent: #F5B400;
+  --google-surface: #202124;
+  --google-border: var(--border-strong);
   --tally-last: var(--gold-300);
   --skeleton-sheen: rgba(255, 255, 255, 0.06);
   --scrim: rgba(8, 10, 20, 0.7);
