@@ -1,9 +1,14 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { initGoogle, loadGoogleScript } from "../auth/google";
 import { useI18n } from "../i18n/I18nContext";
+import { useTheme } from "../theme";
+
+const SCALE = 1.2;
+const HIDDEN_EDGE = 4;
 
 /** Google renders its own button, so it needs an explicit pixel width. */
-const clampWidth = (w: number) => Math.min(400, Math.max(200, Math.round(w)));
+const clampWidth = (w: number) =>
+  Math.min(400, Math.max(200, Math.ceil((w + HIDDEN_EDGE) / SCALE)));
 
 export function GoogleButton({
   clientId,
@@ -18,9 +23,23 @@ export function GoogleButton({
   onError: () => void;
 }) {
   const { lang } = useI18n();
+  const { theme } = useTheme();
+  const box = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const measure = () => setWidth(clampWidth(el.clientWidth));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
+    if (!width) return;
     let cancelled = false;
 
     loadGoogleScript()
@@ -32,12 +51,12 @@ export function GoogleButton({
 
         el.innerHTML = ""; // renderButton appends, so clear on re-render
         window.google.accounts.id.renderButton(el, {
-          theme: "outline",
+          theme: theme === "dark" ? "filled_black" : "outline",
           size: "large",
           shape: "rectangular",
-          logo_alignment: "center",
+          logo_alignment: theme === "dark" ? "left" : "center",
           text: mode === "up" ? "signup_with" : "signin_with",
-          width: clampWidth(el.getBoundingClientRect().width || 300),
+          width,
           locale: lang,
         });
       })
@@ -48,7 +67,11 @@ export function GoogleButton({
     return () => {
       cancelled = true;
     };
-  }, [clientId, mode, lang, onCredential, onError]);
+  }, [clientId, mode, lang, theme, width, onCredential, onError]);
 
-  return <div className="gbtn" ref={host} />;
+  return (
+    <div className="gbtn" ref={box}>
+      <div className="gbtn-host" ref={host} />
+    </div>
+  );
 }

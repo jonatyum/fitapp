@@ -4,9 +4,26 @@
 
 /* ── Autenticación ─────────────────────────────────────────────────────── */
 .auth-form { display: flex; flex-direction: column; gap: var(--space-4); }
+.auth-form .gbtn { align-self: center; }
 .auth-lead { font-size: var(--text-base); color: var(--text-2); }
 .auth-switch { text-align: center; font-size: var(--text-base); color: var(--text-2); }
-.gbtn { display: flex; justify-content: center; min-height: var(--control-md); }
+.gbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 476px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--google-surface);
+  box-shadow: 0 0 0 1px var(--google-border);
+  color-scheme: light;
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+@media (hover: hover) { .gbtn:hover { box-shadow: 0 0 0 2px var(--text); } }
+.gbtn:focus-within { box-shadow: 0 0 0 2px var(--focus-ring); }
+.gbtn-host { flex: 0 0 auto; transform: scale(1.2); }
 .or-divider {
   display: flex;
   align-items: center;
@@ -562,6 +579,7 @@
 
 /* ── Panel de administración ───────────────────────────────────────────── */
 .admin { display: flex; flex-direction: column; gap: var(--space-4); }
+.admin .switch-opt { flex: 1; justify-content: center; }
 .admin > h1 {
   font-size: var(--text-xl);
   font-weight: var(--weight-bold);
@@ -769,8 +787,6 @@
 }
 .gate .mural { order: -1; width: 132px; margin-bottom: var(--space-6); }
 
-/* El botón lo pinta Google en un iframe de 40px que no se puede estilar: la
-   caja reserva el mínimo táctil del proyecto y su sitio antes de que cargue. */
 .gate-cta {
   display: flex;
   align-items: center;
@@ -785,8 +801,8 @@
 }
 .gate-help {
   min-height: var(--control-md);
-  margin-top: var(--space-4);
-  padding-inline: var(--space-2);
+  margin-top: var(--space-1);
+  padding-inline: 0;
   border: 0;
   background: none;
   color: var(--brand-text);
@@ -826,6 +842,7 @@
 .calculators,
 .calc { display: flex; flex-direction: column; gap: var(--space-4); }
 
+.calc .choice.big strong { font-size: var(--text-md); font-weight: var(--weight-bold); }
 .calc-lead { font-size: var(--text-md); color: var(--text-2); line-height: var(--leading-normal); }
 
 .calc-disclaimer {
@@ -908,6 +925,7 @@
 .result-note { font-size: var(--text-xs); line-height: 1.5; color: var(--text-3); }
 
 .calc-profile { gap: var(--space-3); padding: var(--space-4); }
+.calc-profile .section-label { margin-block: 0; }
 .calc-profile-summary { font-size: var(--text-md); color: var(--text); }
 
 /* La tabla de porcentajes cruza el formulario de dos columnas de ≥768. */
@@ -958,7 +976,7 @@
 }
 .guide-progress { font-size: var(--text-sm); color: var(--text-3); }
 
-.guide-topic { align-self: flex-start; }
+.badge.guide-topic { align-self: flex-start; background: var(--surface); }
 
 .guide-body { display: flex; flex-direction: column; gap: var(--space-3); }
 .guide-body p {
