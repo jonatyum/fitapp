@@ -299,7 +299,7 @@ forma silenciosa de regalar Pro.
 | Dónde | Variables |
 |---|---|
 | **Render** (backend) | `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, `GOOGLE_CLIENT_ID`, `CORS_ORIGIN`, `TRUST_PROXY`, `ADMIN_EMAILS`, `CLOSED_BETA`, `ALLOWED_EMAILS`, `QR_*` |
-| **GitHub Pages** (build) | `VITE_API_URL` (variable), `VITE_BASE` (lo pone el workflow solo) |
+| **GitHub Pages** (build) | `VITE_API_URL`, `VITE_INVITE_WHATSAPP` (con código de país, sin `+`) y `VITE_INVITE_TELEGRAM` (variables), `VITE_BASE` (lo pone el workflow solo) |
 | **Supabase** | ninguna que configurar — solo copias las dos connection strings |
 
 ## Orden recomendado

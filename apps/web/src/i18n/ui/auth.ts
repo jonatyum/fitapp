@@ -39,6 +39,7 @@ export type AuthKey =
   | "noInviteBlocked"
   | "noInviteAccounts"
   | "noInviteAsk"
+  | "noInviteAskTelegram"
   | "noInviteAskHint"
   | "noInviteMessage"
   | "privacyLink";
@@ -87,6 +88,7 @@ export const auth: Record<Lang, Record<AuthKey, string>> = {
     noInviteAccounts:
       "Using more than one Google account? Make sure you're signing in with the one we invited.",
     noInviteAsk: "Ask for an invite on WhatsApp",
+    noInviteAskTelegram: "Ask for an invite on Telegram",
     noInviteAskHint: "Tell us your Google email. We add accounts by hand, so it can take a day.",
     noInviteMessage: "Hi, I'd like to try Una Más. My Google email is:",
     privacyLink: "Privacy policy",
@@ -134,6 +136,7 @@ export const auth: Record<Lang, Record<AuthKey, string>> = {
     noInviteAccounts:
       "¿Usas varias cuentas de Google? Comprueba que entras con la que te invitamos.",
     noInviteAsk: "Pedir invitación por WhatsApp",
+    noInviteAskTelegram: "Pedir invitación por Telegram",
     noInviteAskHint:
       "Dinos tu correo de Google. Damos de alta a mano, así que puede tardar un día.",
     noInviteMessage: "Hola, quiero probar Una Más. Mi correo de Google es:",

@@ -84,6 +84,7 @@ services:
       VITE_API_URL: http://localhost:3001
       # Sin número no se pinta el botón de "pedir invitación", solo el texto.
       VITE_INVITE_WHATSAPP: ${VITE_INVITE_WHATSAPP:-}
+      VITE_INVITE_TELEGRAM: ${VITE_INVITE_TELEGRAM:-}
     ports:
       - "5174:5173"
     volumes:

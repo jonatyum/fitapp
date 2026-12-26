@@ -21,6 +21,7 @@ const ERROR_KEY: Record<string, UIKey> = {
 
 /** Sin número configurado no hay botón: mejor sin salida que con una rota. */
 const WHATSAPP = import.meta.env.VITE_INVITE_WHATSAPP?.trim() || "";
+const TELEGRAM = import.meta.env.VITE_INVITE_TELEGRAM?.trim().replace(/^@/, "") || "";
 
 const FEATURES: {
   icon: "calendar" | "check-circle" | "flame";
@@ -135,11 +136,11 @@ export function GateView() {
 
       {helpOpen && (
         <Dialog title={t("noInviteTitle")} onClose={() => setHelpOpen(false)}>
-          <p>{t("noInviteLead")}</p>
-          <p>{t("noInviteBlocked")}</p>
-          <p>{t("noInviteAccounts")}</p>
-          {WHATSAPP && (
-            <>
+          <div className="gate-contact">
+            <p>{t("noInviteLead")}</p>
+            <p>{t("noInviteBlocked")}</p>
+            <p>{t("noInviteAccounts")}</p>
+            {WHATSAPP && (
               <a
                 className="btn primary lg block"
                 href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t("noInviteMessage"))}`}
@@ -148,9 +149,19 @@ export function GateView() {
               >
                 {t("noInviteAsk")}
               </a>
-              <p className="gate-note">{t("noInviteAskHint")}</p>
-            </>
-          )}
+            )}
+            {TELEGRAM && (
+              <a
+                className="btn secondary lg block"
+                href={`https://t.me/${TELEGRAM}?text=${encodeURIComponent(t("noInviteMessage"))}`}
+                target="_blank"
+                rel="noopener"
+              >
+                {t("noInviteAskTelegram")}
+              </a>
+            )}
+            {(WHATSAPP || TELEGRAM) && <p className="gate-note">{t("noInviteAskHint")}</p>}
+          </div>
         </Dialog>
       )}
     </div>

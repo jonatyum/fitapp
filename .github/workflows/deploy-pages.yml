@@ -39,6 +39,8 @@ jobs:
       - run: npm run build
         env:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_INVITE_WHATSAPP: ${{ vars.VITE_INVITE_WHATSAPP }}
+          VITE_INVITE_TELEGRAM: ${{ vars.VITE_INVITE_TELEGRAM }}
           # No VITE_BASE: on the custom domain the app is served from the root,
           # so vite.config's default of "/" is the right one.
       # Pages has no SPA fallback: without this, reloading /routine 404s.
