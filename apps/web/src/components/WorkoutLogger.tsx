@@ -6,6 +6,8 @@ import { translateName } from "../i18n/translateName";
 import type { ExercisePreview, Routine, WorkoutSession } from "../types";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { Icon } from "./ui/Icon";
+import { DisplayHeading } from "./ui/DisplayHeading";
+import { Tally } from "./ui/Tally";
 
 interface Row {
   reps: string;
@@ -128,7 +130,7 @@ export function WorkoutLogger({
       <header className="logger-head">
         <div>
           <span className="daycard-index">{t("workoutTitle")}</span>
-          <h1>{tDayLabel(day.label, lang)}</h1>
+          <DisplayHeading small text={tDayLabel(day.label, lang)} />
           <p className="hint">
             {t("elapsed")} {clock(elapsed)} · {t("statVolume")}{" "}
             {volume.toLocaleString(lang)} {t("weightCol")}
@@ -181,6 +183,8 @@ export function WorkoutLogger({
             )}
           </button>
 
+          <Tally total={rows[exIdx].length} done={rows[exIdx].filter((r) => r.done).length} />
+
           <table className="settable">
             <thead>
               <tr>
@@ -231,7 +235,10 @@ export function WorkoutLogger({
             </tbody>
           </table>
 
-          <button className="btn secondary" onClick={() => addSet(exIdx)}>
+          <button
+            className={`btn ${rows[exIdx].every((r) => r.done) ? "primary" : "secondary"}`}
+            onClick={() => addSet(exIdx)}
+          >
             <Icon name="plus" size={16} />
             {t("addSet")}
           </button>

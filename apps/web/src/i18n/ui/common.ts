@@ -31,7 +31,7 @@ export type CommonKey =
 
 export const common: Record<Lang, Record<CommonKey, string>> = {
   en: {
-    tagline: "The strength is yours",
+    tagline: "Last one? One more.",
     close: "Close",
     language: "Language",
     theme: "Theme",
@@ -52,7 +52,7 @@ export const common: Record<Lang, Record<CommonKey, string>> = {
     viewList: "List",
     viewBody: "Body",
 
-    appName: "Chamani",
+    appName: "Una Más",
     skipToContent: "Skip to content",
     themeToLight: "Switch to light theme",
     themeToDark: "Switch to dark theme",
@@ -61,7 +61,7 @@ export const common: Record<Lang, Record<CommonKey, string>> = {
     loadError: "We couldn't load this. Try again.",
   },
   es: {
-    tagline: "La fuerza es tuya",
+    tagline: "¿La última? Una más.",
     close: "Cerrar",
     language: "Idioma",
     theme: "Tema",
@@ -82,7 +82,7 @@ export const common: Record<Lang, Record<CommonKey, string>> = {
     viewList: "Lista",
     viewBody: "Cuerpo",
 
-    appName: "Chamani",
+    appName: "Una Más",
     skipToContent: "Saltar al contenido",
     themeToLight: "Cambiar a tema claro",
     themeToDark: "Cambiar a tema oscuro",

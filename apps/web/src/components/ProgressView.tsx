@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, apiDeleteSession, apiSessions, apiStats, mediaUrl } from "../api";
 import { useI18n } from "../i18n/I18nContext";
 import { tDayLabel } from "../i18n/plan";
@@ -6,6 +6,7 @@ import { translateName } from "../i18n/translateName";
 import type { Stats, WorkoutSession } from "../types";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { ProOnly } from "./PlansView";
+import { gsap, reducedMotion, useGSAP } from "../motion";
 import { Icon } from "./ui/Icon";
 
 /** Plot height in px — bars are sized in pixels, matching .chart-track in CSS. */
@@ -43,6 +44,19 @@ export function ProgressView({ onSeePlans }: { onSeePlans: () => void }) {
   useEffect(() => {
     load();
   }, [load]);
+
+  const chart = useRef<HTMLDivElement>(null);
+  useGSAP(
+    () => {
+      if (!chart.current || reducedMotion()) return;
+      gsap.fromTo(
+        ".chart-bar",
+        { scaleY: 0, transformOrigin: "bottom" },
+        { scaleY: 1, duration: 0.6, ease: "power4.out", stagger: 0.05 },
+      );
+    },
+    { scope: chart, dependencies: [stats] },
+  );
 
   const remove = async (id: string) => {
     setPendingDelete(null);
@@ -120,7 +134,7 @@ export function ProgressView({ onSeePlans }: { onSeePlans: () => void }) {
 
       <section className="panel">
         <h2 className="section-label">{t("weeklyVolume")}</h2>
-        <div className="chart">
+        <div className="chart" ref={chart}>
           {stats.weekly.map((w) => (
             <div
               className="chart-col"

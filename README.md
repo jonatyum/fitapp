@@ -1,4 +1,4 @@
-# FitApp
+# Una Más
 
 Aplicación de fitness construida sobre el [`exercises-dataset`](../exercises-dataset)
 (1.324 ejercicios con media, 10 idiomas, grupos musculares y equipo).

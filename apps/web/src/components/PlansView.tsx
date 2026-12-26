@@ -12,6 +12,7 @@ import type { UIKey } from "../i18n/ui";
 import type { BillingCatalog, ChargeInstructions, Payment, Plan, Subscription } from "../types";
 import { Dialog } from "./ui/Dialog";
 import { Icon } from "./ui/Icon";
+import { DisplayHeading } from "./ui/DisplayHeading";
 import { useToast } from "./ui/Toast";
 
 /** Feature bullets per tier; the catalog only carries prices. */
@@ -312,7 +313,7 @@ export function PlansView({ onSignIn }: { onSignIn: () => void }) {
   return (
     <div className="plans">
       <header className="plans-head">
-        <h1>{t("plansTitle")}</h1>
+        <DisplayHeading small text={t("plansTitle")} />
         <p>{t("plansSubtitle")}</p>
       </header>
 

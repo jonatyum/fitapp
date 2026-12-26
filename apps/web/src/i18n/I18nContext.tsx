@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -21,11 +22,11 @@ interface I18nValue {
 
 const I18nContext = createContext<I18nValue | null>(null);
 
+const STORAGE_KEY = "fitapp:language";
+
 function initialLang(): Lang {
-  const stored = localStorage.getItem("fitapp:lang");
-  const nav = navigator.language.slice(0, 2);
-  const lang: Lang =
-    stored && isLang(stored) ? stored : isLang(nav) ? nav : DEFAULT_LANG;
+  const stored = localStorage.getItem(STORAGE_KEY);
+  const lang: Lang = stored && isLang(stored) ? stored : DEFAULT_LANG;
   // Se aplica ya, no en el efecto: index.html sirve lang="es" y sin esto un
   // usuario en inglés tiene el documento mal etiquetado hasta el primer commit.
   document.documentElement.lang = lang;
@@ -36,14 +37,18 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(initialLang);
 
   useEffect(() => {
-    localStorage.setItem("fitapp:lang", lang);
     document.documentElement.lang = lang;
   }, [lang]);
+
+  const setLang = useCallback((next: Lang) => {
+    localStorage.setItem(STORAGE_KEY, next);
+    setLangState(next);
+  }, []);
 
   const value = useMemo<I18nValue>(
     () => ({
       lang,
-      setLang: setLangState,
+      setLang,
       t: (key, vars) => {
         let s = UI[lang][key] ?? UI.en[key] ?? key;
         if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, String(v));
@@ -51,7 +56,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       },
       tv: (v) => tVocab(v, lang),
     }),
-    [lang],
+    [lang, setLang],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

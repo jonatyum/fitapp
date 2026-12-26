@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   CHAMANI — design system (slice 1)
+   UNA MÁS — design system
    Dos capas de token: escala cruda (idéntica en ambos temas) y semánticos
    (se remapean en oscuro). Ningún componente referencia una escala cruda ni
    un hex literal: solo semánticos.
@@ -7,54 +7,60 @@
 
 /* ══ Escala cruda ═══════════════════════════════════════════════════════ */
 :root {
-  /* Marca — petróleo andino */
-  --brand-50:  #EAF3F4;
-  --brand-100: #CFE3E6;
-  --brand-200: #A3C8CE;
-  --brand-300: #6FA8B2;
-  --brand-400: #2E7C8A;
-  --brand-500: #1A5F6E;
-  --brand-600: #134E5B;
-  --brand-700: #0E3D48;
-  --brand-800: #0A2C34;
-  --brand-900: #061D22;
+  /* Marca — tinta azul noche y sus tintes */
+  --brand-50:  #EEF0F8;
+  --brand-100: #D3DAF0;
+  --brand-200: #B3BEE2;
+  --brand-300: #8E9BCB;
+  --brand-400: #5A69A8;
+  --brand-500: #1C2340;
+  --brand-600: #2C3558;
+  --brand-700: #3A4570;
+  --brand-800: #161B33;
+  --brand-900: #0E1226;
 
-  /* Oro altiplano — racha, logro. Relleno y badges; nunca texto sobre claro. */
-  --gold-100: #FDF1E0;
-  --gold-300: #FFC24B;
-  --gold-500: #F2A81D;
-  --gold-700: #7A4A00;
-  --gold-ink: #2A1D00;
+  /* Oro — racha, logro. Relleno y badges; nunca texto sobre claro. */
+  --gold-100: #FFF0C2;
+  --gold-300: #FFDB70;
+  --gold-500: #FFDB70;
+  --gold-700: #7A5200;
+  --gold-ink: #1C2340;
 
-  /* Neutros cálidos (arena/tierra), no grises fríos */
+  /* Neutros claros: gris frío muy claro */
   --sand-0:   #FFFFFF;
-  --sand-50:  #F8F6F3;
-  --sand-100: #F1EDE7;
-  --sand-200: #E8E2DA;
-  --sand-300: #E2DCD3;
-  --sand-400: #C7BEB1;
-  --sand-500: #8F8474;
-  --sand-600: #6E655C;
-  --sand-700: #57504A;
-  --sand-800: #2C2822;
-  --sand-900: #16120F;
+  --sand-50:  #F3F4F6;
+  --sand-100: #F3F4F6;
+  --sand-200: #E3E6EC;
+  --sand-300: #DCE0E8;
+  --sand-400: #B9C0CF;
+  --sand-500: #858CA0;
+  --sand-600: #5E657B;
+  --sand-700: #4A5168;
+  --sand-800: #2C3558;
+  --sand-900: #1C2340;
 
   /* Neutros oscuros */
-  --ink-950: #100E0C;
-  --ink-900: #1A1714;
-  --ink-800: #232019;
-  --ink-700: #2E2A23;
-  --ink-600: #3A342C;
-  --ink-500: #7A7167;
-  --ink-300: #978D81;
-  --ink-200: #BCB3A8;
-  --ink-50:  #F5F1EC;
+  --ink-950: #141829;
+  --ink-900: #1E2338;
+  --ink-800: #282E46;
+  --ink-700: #333A55;
+  --ink-600: #3B4260;
+  --ink-500: #747C97;
+  --ink-300: #A0A7BE;
+  --ink-200: #C2C7D8;
+  --ink-50:  #F2F3F7;
 
   /* Semánticos crudos */
-  --green-50:  #E7F5EF;  --green-300: #5CD6A0;  --green-500: #0B6E4F;  --green-700: #075138;
-  --amber-50:  #FDF1E0;  --amber-300: #F0B23C;  --amber-500: #8A4B00;
-  --red-50:    #FCEBE9;  --red-300:   #FF8A7A;  --red-500:   #B3261E;  --red-700:   #8A1A14;
-  --blue-50:   #E8F0FD;  --blue-300:  #8CB6FF;  --blue-500:  #1A56B8;
+  --green-50:  #DDF3E8;  --green-300: #5CD6A0;  --green-500: #0B6E4F;  --green-700: #075138;
+  --amber-50:  #FFF0C2;  --amber-300: #F0B23C;  --amber-500: #8A4B00;
+  --red-50:    #FCE6E3;  --red-300:   #FF9A8C;  --red-500:   #B3261E;  --red-700:   #8A1A14;
+  --blue-50:   #E2ECFB;  --blue-300:  #8CB6FF;  --blue-500:  #1A56B8;
+
+  --sun-50: #FFE79C;
+  --sun-200: #F5C94F;
+  --sun-border: #7A6420;
+  --sun-text-2: #3F4560;
+  --sun-text-3: #4F5468;
 
   /* Blanco fijo: tinta sobre rellenos saturados en AMBOS temas */
   --white: #FFFFFF;
@@ -76,8 +82,8 @@
   --text:             var(--sand-900);
   --text-2:           var(--sand-700);
   --text-3:           var(--sand-600);
-  --text-placeholder: #7C7269;
-  --text-disabled:    #8F8578;
+  --text-placeholder: #666D83;
+  --text-disabled:    #6A7187;
   --text-on-brand:    var(--sand-0);
   --text-on-danger:   var(--white);
   --text-inverse:     var(--sand-0);
@@ -85,9 +91,9 @@
   --brand:             var(--brand-500);
   --brand-hover:       var(--brand-600);
   --brand-active:      var(--brand-700);
-  --brand-text:        var(--brand-600);
-  --brand-soft:        var(--brand-50);
-  --brand-soft-border: var(--brand-200);
+  --brand-text:        #33479E;
+  --brand-soft:        var(--gold-100);
+  --brand-soft-border: #F0CF6B;
 
   --accent:      var(--gold-500);
   --accent-soft: var(--gold-100);
@@ -100,13 +106,13 @@
   --danger-hover: var(--red-700);
   --info:    var(--blue-500);  --info-soft:    var(--blue-50);  --info-text:    var(--blue-500);
 
-  --shadow-xs: 0 1px 2px rgba(44, 40, 34, 0.06);
-  --shadow-sm: 0 1px 2px rgba(44, 40, 34, 0.05), 0 2px 6px rgba(44, 40, 34, 0.06);
-  --shadow-md: 0 2px 4px rgba(44, 40, 34, 0.05), 0 8px 20px rgba(44, 40, 34, 0.08);
-  --shadow-lg: 0 8px 16px rgba(44, 40, 34, 0.08), 0 24px 56px rgba(44, 40, 34, 0.14);
-  --shadow-focus: 0 0 0 3px rgba(26, 95, 110, 0.28);
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: 0 2px 4px rgba(28, 35, 64, 0.05), 0 8px 20px rgba(28, 35, 64, 0.08);
+  --shadow-lg: 0 8px 16px rgba(28, 35, 64, 0.08), 0 24px 56px rgba(28, 35, 64, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(51, 71, 158, 0.28);
 
-  --focus-ring:        var(--brand-500);
+  --focus-ring:        #33479E;
   --focus-ring-offset: var(--surface);
 
   /* Extensiones necesarias fuera de §2 de la spec:
@@ -114,8 +120,10 @@
      - --skeleton-sheen: el barrido necesita un valor por tema para verse en claro.
      - --scrim: velo del overlay. */
   --qr-paper: var(--white);
+  --mark-accent: #F5B400;
+  --tally-last: #BA8000;
   --skeleton-sheen: rgba(255, 255, 255, 0.72);
-  --scrim: rgba(16, 14, 12, 0.55);
+  --scrim: rgba(28, 35, 64, 0.45);
 
   /* Mapa muscular — figura y articulaciones (los tonos anatómicos van aparte) */
   --muscle:      var(--sand-400);
@@ -145,47 +153,49 @@
 
   --border:        var(--ink-600);
   --border-strong: var(--ink-500);
-  --border-brand:  var(--brand-400);
+  --border-brand:  var(--gold-300);
 
   --text:             var(--ink-50);
   --text-2:           var(--ink-200);
   --text-3:           var(--ink-300);
-  --text-placeholder: #8C8377;
-  --text-disabled:    var(--ink-500);
-  --text-on-brand:    var(--white);
+  --text-placeholder: var(--ink-300);
+  --text-disabled:    #8A91A8;
+  --text-on-brand:    var(--gold-ink);
   --text-on-danger:   var(--white);
   --text-inverse:     var(--ink-950);
 
-  --brand:             #1E7284;
-  --brand-hover:       #175D6C;
-  --brand-active:      #114A57;
-  --brand-text:        var(--brand-300);
-  --brand-soft:        #0B2429;
-  --brand-soft-border: #143B44;
+  --brand:             var(--gold-300);
+  --brand-hover:       #FFE596;
+  --brand-active:      #F0CB5C;
+  --brand-text:        var(--gold-300);
+  --brand-soft:        #3A3423;
+  --brand-soft-border: #6B5C2C;
 
   --accent:      var(--gold-300);
-  --accent-soft: #2A2013;
+  --accent-soft: #3A3423;
   --accent-text: var(--gold-300);
   --accent-ink:  var(--gold-ink);
 
-  --success: var(--green-300); --success-soft: #10261D; --success-text: var(--green-300);
-  --warning: var(--amber-300); --warning-soft: #2A2013; --warning-text: var(--amber-300);
-  --danger:  #C0392B;          --danger-soft:  #2E1512; --danger-text:  var(--red-300);
+  --success: var(--green-300); --success-soft: #173A32; --success-text: var(--green-300);
+  --warning: var(--amber-300); --warning-soft: #3A3423; --warning-text: var(--amber-300);
+  --danger:  #C0392B;          --danger-soft:  #4A2028; --danger-text:  var(--red-300);
   --danger-hover: #A32E22;
-  --info:    var(--blue-300);  --info-soft:    #131E33; --info-text:    var(--blue-300);
+  --info:    var(--blue-300);  --info-soft:    #22355C; --info-text:    var(--blue-300);
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-xs: none;
+  --shadow-sm: none;
   --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5), 0 24px 56px rgba(0, 0, 0, 0.6);
-  --shadow-focus: 0 0 0 3px rgba(111, 168, 178, 0.32);
+  --shadow-focus: 0 0 0 3px rgba(255, 219, 112, 0.35);
 
-  --focus-ring:        var(--brand-300);
+  --focus-ring:        var(--gold-300);
   --focus-ring-offset: var(--surface);
 
   --qr-paper: var(--white);
+  --mark-accent: #F5B400;
+  --tally-last: var(--gold-300);
   --skeleton-sheen: rgba(255, 255, 255, 0.06);
-  --scrim: rgba(0, 0, 0, 0.66);
+  --scrim: rgba(8, 10, 20, 0.7);
 
   --muscle:      var(--ink-600);
   --joint:       var(--ink-700);
@@ -203,7 +213,7 @@
 
 /* ══ Tipografía, espaciado, radios, motion, z-index ═════════════════════ */
 :root {
-  --font-sans: system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI",
+  --font-sans: "Onest Variable", system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI",
                Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-sans);
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
@@ -221,6 +231,9 @@
   --text-2xl:  1.75rem;
   --text-3xl:  2.25rem;
   --text-4xl:  3rem;
+  --text-brand: clamp(1.0625rem, 5.2vw, 1.375rem);
+  --text-display: clamp(2.125rem, 8.6vw, 3.25rem);
+  --text-display-sm: clamp(1.75rem, 7vw, 2.25rem);
 
   --leading-tight:   1.1;
   --leading-snug:    1.25;
@@ -231,7 +244,7 @@
   --weight-medium:   500;
   --weight-semibold: 600;
   --weight-bold:     700;
-  --weight-black:    800;
+  --weight-black:    750;
 
   --tracking-tighter: -0.03em;
   --tracking-tight:   -0.02em;
@@ -251,11 +264,11 @@
   --space-16: 4rem;
   --space-20: 5rem;
 
-  --radius-xs:   4px;
-  --radius-sm:   8px;
-  --radius-md:   12px;
-  --radius-lg:   16px;
-  --radius-xl:   24px;
+  --radius-xs:   6px;
+  --radius-sm:   10px;
+  --radius-md:   14px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
   --radius-pill: 999px;
 
   --control-sm: 36px;
@@ -263,7 +276,7 @@
   --control-lg: 52px;
   --touch-min:  44px;
 
-  --header-h: 56px;
+  --header-h: 60px;
   --tabbar-h: 64px;
   --container: 1200px;
   --container-narrow: 720px;
@@ -287,4 +300,27 @@
   --z-overlay:  400;
   --z-modal:    410;
   --z-toast:    500;
+}
+
+.hero,
+.today-card,
+.logger-head {
+  --surface:       var(--sun-50);
+  --surface-2:     var(--sun-50);
+  --surface-3:     var(--sun-200);
+  --border:        var(--sun-200);
+  --border-strong: var(--sun-border);
+  --text:          var(--gold-ink);
+  --text-2:        var(--sun-text-2);
+  --text-3:        var(--sun-text-3);
+  --brand:         var(--gold-ink);
+  --brand-hover:   var(--brand-600);
+  --brand-active:  var(--brand-700);
+  --brand-text:    var(--gold-ink);
+  --brand-soft:    var(--sun-50);
+  --text-on-brand: var(--white);
+  --tally-last:    var(--white);
+  --focus-ring:    var(--gold-ink);
+  background: var(--gold-300);
+  color: var(--text);
 }
