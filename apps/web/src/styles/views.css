@@ -836,6 +836,13 @@
   color: var(--text-3);
   font-size: var(--text-xs);
 }
+.gate-contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.gate-contact .btn { text-decoration: none; }
+.gate-contact .gate-note { margin-top: 0; }
 .gate-note a { color: inherit; }
 
 /* ── Calculadoras ──────────────────────────────────────────────────────── */
