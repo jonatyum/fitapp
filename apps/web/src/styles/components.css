@@ -598,8 +598,10 @@
   align-items: flex-end;
   justify-content: center;
   background: var(--scrim);
+  touch-action: pinch-zoom;
   animation: overlay-in var(--duration-normal) var(--ease-out);
 }
+html:has(.overlay) { overscroll-behavior: none; }
 @keyframes overlay-in { from { opacity: 0; } }
 
 /* Móvil: bottom sheet, que se cierra arrastrándolo hacia abajo (Dialog.tsx). */

@@ -14,6 +14,15 @@ const DRAG_RETURN_MS = 200;
 const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 const isSheet = () => !window.matchMedia("(min-width: 768px)").matches;
+const scrollerAt = (target: EventTarget | null, panel: HTMLElement) => {
+  let el = target instanceof Element ? target : null;
+  while (el && el !== panel) {
+    const scrolls = /auto|scroll/.test(getComputedStyle(el).overflowY);
+    if (scrolls && el.scrollHeight > el.clientHeight) return el;
+    el = el.parentElement;
+  }
+  return null;
+};
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
@@ -21,7 +30,7 @@ const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: r
  * vea el tirador. Solo en móvil: a partir de 768px el diálogo es un modal
  * centrado y el gesto no significa nada.
  *
- * El arrastre no empieza si el dedo cae sobre un `.modal-body` ya desplazado:
+ * El arrastre no empieza si el dedo cae sobre un contenido ya desplazado:
  * ahí el gesto es del scroll, no de la hoja.
  */
 function useSheetDrag(panel: RefObject<HTMLDivElement>, onClose: () => void, enabled: boolean) {
@@ -39,9 +48,37 @@ function useSheetDrag(panel: RefObject<HTMLDivElement>, onClose: () => void, ena
     }, ms);
   }, [panel]);
 
+  useEffect(() => {
+    const el = panel.current;
+    if (!el || !enabled) return;
+    let startX = 0;
+    let startY = 0;
+    let scroller: Element | null = null;
+
+    const onTouchStart = (e: TouchEvent) => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      scroller = scrollerAt(e.target, el);
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (!e.cancelable || e.touches.length > 1 || !isSheet()) return;
+      const dx = e.touches[0].clientX - startX;
+      const dy = e.touches[0].clientY - startY;
+      const pullingSheet = dy > Math.abs(dx) && (!scroller || scroller.scrollTop <= 0);
+      if (pullingSheet || drag.current?.active) e.preventDefault();
+    };
+
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchmove", onTouchMove, { passive: false });
+    return () => {
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchmove", onTouchMove);
+    };
+  }, [panel, enabled]);
+
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!enabled || drag.current || !isSheet()) return;
-    const from = e.target instanceof Element ? e.target.closest<HTMLElement>(".modal-body") : null;
+    const from = panel.current && scrollerAt(e.target, panel.current);
     if (from && from.scrollTop > 0) return;
     drag.current = { id: e.pointerId, startY: e.clientY, startAt: e.timeStamp, dy: 0, active: false };
   };
@@ -205,7 +242,7 @@ export function Dialog({
         tabIndex={-1}
         {...dragHandlers}
       >
-        <div className="sheet-grabber" aria-hidden="true" />
+        {dismissible && <div className="sheet-grabber" aria-hidden="true" />}
 
         <div className="modal-header">
           {title ? (
