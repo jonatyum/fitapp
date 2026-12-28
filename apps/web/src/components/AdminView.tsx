@@ -3,6 +3,7 @@ import {
   ApiError,
   apiAdminInvite,
   apiAdminInvites,
+  apiAdminMetrics,
   apiAdminPayments,
   apiAdminRevokeInvite,
   apiAdminUsers,
@@ -13,7 +14,7 @@ import {
 import { useAuth } from "../auth/AuthContext";
 import { useI18n } from "../i18n/I18nContext";
 import type { UIKey } from "../i18n/ui";
-import type { AdminInvite, AdminPayment, AdminUser } from "../types";
+import type { AdminInvite, AdminPayment, AdminUser, UsageStep } from "../types";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { Icon } from "./ui/Icon";
 import { useToast } from "./ui/Toast";
@@ -54,7 +55,7 @@ export function AdminView() {
   const { user, paidPlans } = useAuth();
   const { toast } = useToast();
 
-  const [tab, setTab] = useState<"payments" | "users" | "invites">(
+  const [tab, setTab] = useState<"payments" | "users" | "invites" | "usage">(
     paidPlans ? "payments" : "users",
   );
   const [onlyQueue, setOnlyQueue] = useState(true);
@@ -62,6 +63,7 @@ export function AdminView() {
   const [payments, setPayments] = useState<AdminPayment[]>([]);
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [invites, setInvites] = useState<AdminInvite[]>([]);
+  const [usage, setUsage] = useState<UsageStep[]>([]);
   const [closedBeta, setClosedBeta] = useState(true);
   const [newEmail, setNewEmail] = useState("");
   const [inviting, setInviting] = useState(false);
@@ -77,6 +79,8 @@ export function AdminView() {
         setPayments(await apiAdminPayments({ q, ...(onlyQueue ? {} : { status: "paid" }) }));
       } else if (tab === "users") {
         setUsers(await apiAdminUsers(q));
+      } else if (tab === "usage") {
+        setUsage(await apiAdminMetrics());
       } else {
         const res = await apiAdminInvites();
         setInvites(res.invites);
@@ -197,9 +201,17 @@ export function AdminView() {
           <Icon name="lock" size={16} />
           {t("adminAccess")}
         </button>
+        <button
+          className="switch-opt"
+          aria-pressed={tab === "usage"}
+          onClick={() => setTab("usage")}
+        >
+          <Icon name="chart" size={16} />
+          {t("adminUsage")}
+        </button>
       </div>
 
-      {tab !== "invites" && (
+      {(tab === "payments" || tab === "users") && (
       <div className="admin-tools">
         <div className="field grow">
           <label className="field-label sr-only" htmlFor="admin-q">
@@ -321,6 +333,29 @@ export function AdminView() {
             );
           })}
         </ul>
+      )}
+
+      {!loading && !failed && tab === "usage" && (
+        <section className="panel">
+          <p className="hint">{t("adminUsageLead")}</p>
+          <ul className="ranklist">
+            {usage.map((step) => (
+              <li key={step.id}>
+                <span className="rank-main">
+                  <strong>{t(`usage_${step.id}`)}</strong>
+                  <small>
+                    {step.of || step.id === "accounts"
+                      ? t("usageOf", { n: step.count, total: step.of })
+                      : t("usageWaiting")}
+                  </small>
+                </span>
+                {step.of > 0 && (
+                  <span className="rank-value">{Math.round((step.count / step.of) * 100)}%</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {!loading && !failed && tab === "invites" && (

@@ -17,59 +17,30 @@ import type {
   GeneratedRoutine,
   Goal,
   Level,
-  Meta,
-  Place,
   Routine,
 } from "../types";
+import { ALL_KIT, KIT_GROUPS, readKit, saveKit } from "../gymKit";
 import { DayCard, type DayExercise } from "./DayCard";
 import { ExerciseSwap } from "./ExerciseSwap";
 import { gsap, reducedMotion, useGSAP } from "../motion";
-import { Icon, type IconName } from "./ui/Icon";
+import { Icon } from "./ui/Icon";
 import { DisplayHeading } from "./ui/DisplayHeading";
 import { Tally } from "./ui/Tally";
 
 const DAY_CHOICES = [2, 3, 4, 5, 6];
 
-/** Equipment worth offering as a checkbox — the long tail is noise. */
-const EQUIPMENT_CHOICES = [
-  "body weight",
-  "dumbbell",
-  "barbell",
-  "cable",
-  "leverage machine",
-  "smith machine",
-  "kettlebell",
-  "band",
-  "ez barbell",
-  "stability ball",
-  "medicine ball",
-  "resistance band",
-];
+const MINUTE_CHOICES = [30, 45, 60, 75];
 
-type Step = "place" | "goal" | "days" | "level" | "equipment" | "preview";
-const ORDER: Step[] = ["place", "goal", "days", "level", "equipment", "preview"];
+type Step = "goal" | "days" | "minutes" | "level" | "equipment" | "preview";
+const ORDER: Step[] = ["goal", "days", "minutes", "level", "equipment", "preview"];
 const QUESTION_COUNT = ORDER.length - 1;
 
-/**
- * Asked first, because it decides everything downstream: at home the generator
- * treats the kit as a hard boundary instead of a preference.
- */
-const PLACES: { id: Place; icon: IconName; title: "placeHome" | "placeGym"; desc: "placeHomeDesc" | "placeGymDesc" }[] = [
-  { id: "home", icon: "home", title: "placeHome", desc: "placeHomeDesc" },
-  { id: "gym", icon: "dumbbell", title: "placeGym", desc: "placeGymDesc" },
-];
-
-/** Preselected when "at home" is picked; the equipment step still refines it. */
-const HOME_KIT = ["body weight", "band", "resistance band", "dumbbell"];
-
 export function RoutineWizard({
-  meta,
   onSaved,
   onCancel,
   onOpenExercise,
   onRequireAuth,
 }: {
-  meta: Meta | null;
   onSaved: (routine: Routine) => void;
   onCancel: () => void;
   /** Ver la ficha de un ejercicio del plan antes de guardarlo. */
@@ -80,12 +51,13 @@ export function RoutineWizard({
   const { t, tv, lang } = useI18n();
   const { user } = useAuth();
 
-  const [step, setStep] = useState<Step>("place");
-  const [place, setPlace] = useState<Place>("home");
+  const [step, setStep] = useState<Step>("goal");
   const [goal, setGoal] = useState<Goal>("hypertrophy");
   const [days, setDays] = useState(4);
   const [level, setLevel] = useState<Level>("beginner");
-  const [equipment, setEquipment] = useState<string[]>([]);
+  const [minutes, setMinutes] = useState(60);
+  const [picking, setPicking] = useState(() => readKit() !== null);
+  const [equipment, setEquipment] = useState<string[]>(() => readKit() ?? ALL_KIT);
 
   const [plan, setPlan] = useState<GeneratedRoutine | null>(null);
   const [name, setName] = useState("");
@@ -128,19 +100,24 @@ export function RoutineWizard({
     setSwapping(null);
   };
 
-  // Only offer equipment the dataset actually has.
-  const choices = EQUIPMENT_CHOICES.filter((e) => meta?.equipment.includes(e) ?? true);
-
   const toggleEquipment = (value: string) =>
     setEquipment((prev) =>
       prev.includes(value) ? prev.filter((e) => e !== value) : [...prev, value],
     );
 
   const generate = async () => {
+    const partial = picking && equipment.length < ALL_KIT.length;
     setBusy(true);
     setError(false);
+    saveKit(partial ? equipment : null);
     try {
-      const p = await apiGenerateRoutine({ goal, level, daysPerWeek: days, equipment, place });
+      const p = await apiGenerateRoutine({
+        goal,
+        level,
+        daysPerWeek: days,
+        minutes,
+        equipment: partial ? equipment : [],
+      });
       setPlan(p);
       if (!name) setName(`${tGoal(goal, lang)} · ${t("perWeek", { n: days })}`);
       setStep("preview");
@@ -217,35 +194,6 @@ export function RoutineWizard({
         <Tally total={QUESTION_COUNT} done={stepIndex} />
       </div>
 
-      {step === "place" && (
-        <fieldset className="wizard-step">
-          <DisplayHeading as="legend" small text={t("wizPlace")} />
-          <div className="choice-grid">
-            {PLACES.map((opt) => (
-              <button
-                key={opt.id}
-                className="choice"
-                aria-pressed={place === opt.id}
-                onClick={() => {
-                  setPlace(opt.id);
-                  // Sensible starting kit; the equipment step can still change it.
-                  setEquipment(
-                    opt.id === "home" ? HOME_KIT.filter((e) => choices.includes(e)) : [],
-                  );
-                  setStep("goal");
-                }}
-              >
-                <strong>
-                  <Icon name={opt.icon} size={18} />
-                  {t(opt.title)}
-                </strong>
-                <small>{t(opt.desc)}</small>
-              </button>
-            ))}
-          </div>
-        </fieldset>
-      )}
-
       {step === "goal" && (
         <fieldset className="wizard-step">
           <DisplayHeading as="legend" small text={t("wizGoal")} />
@@ -279,11 +227,33 @@ export function RoutineWizard({
                 aria-pressed={days === d}
                 onClick={() => {
                   setDays(d);
-                  setStep("level");
+                  setStep("minutes");
                 }}
               >
                 <strong>{d}</strong>
                 <small>{t("daysValue", { n: d })}</small>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      {step === "minutes" && (
+        <fieldset className="wizard-step">
+          <DisplayHeading as="legend" small text={t("wizMinutes")} />
+          <div className="choice-pairs">
+            {MINUTE_CHOICES.map((m) => (
+              <button
+                key={m}
+                className="choice big"
+                aria-pressed={minutes === m}
+                onClick={() => {
+                  setMinutes(m);
+                  setStep("level");
+                }}
+              >
+                <strong>{m}</strong>
+                <small>{t("minutesValue")}</small>
               </button>
             ))}
           </div>
@@ -314,32 +284,55 @@ export function RoutineWizard({
 
       {step === "equipment" && (
         <fieldset className="wizard-step">
-          <DisplayHeading as="legend" small text={t("wizEquipment")} />
-          <p className="hint">{t(place === "home" ? "equipmentHintHome" : "equipmentHint")}</p>
-          <div className="check-grid">
-            {choices.map((e) => (
-              <button
-                key={e}
-                className="chip capitalize"
-                aria-pressed={equipment.includes(e)}
-                onClick={() => toggleEquipment(e)}
-              >
-                {equipment.includes(e) && <Icon name="check" size={14} />}
-                {tv(e)}
-              </button>
-            ))}
+          <DisplayHeading as="legend" small text={t("wizGym")} />
+          <div className="choice-grid">
+            <button className="choice" aria-pressed={!picking} onClick={() => setPicking(false)}>
+              <strong>{t("kitAll")}</strong>
+              <small>{t("kitAllDesc")}</small>
+            </button>
+            <button className="choice" aria-pressed={picking} onClick={() => setPicking(true)}>
+              <strong>{t("kitSome")}</strong>
+              <small>{t("kitSomeDesc")}</small>
+            </button>
           </div>
+
+          {picking && (
+            <div className="kit">
+              <div className="kit-bulk">
+                <button className="btn ghost" onClick={() => setEquipment(ALL_KIT)}>
+                  {t("selectAll")}
+                </button>
+                <button className="btn ghost" onClick={() => setEquipment([])}>
+                  {t("clearSel")}
+                </button>
+              </div>
+              {KIT_GROUPS.map((group) => (
+                <section key={group.id} aria-label={group.label[lang]}>
+                  <h2 className="section-label">{group.label[lang]}</h2>
+                  <div className="check-grid">
+                    {group.items.map((item) => (
+                      <button
+                        key={item.id}
+                        className="chip"
+                        aria-pressed={equipment.includes(item.id)}
+                        onClick={() => toggleEquipment(item.id)}
+                      >
+                        {equipment.includes(item.id) && <Icon name="check" size={14} />}
+                        {item.label[lang]}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              ))}
+              {equipment.length === 0 && <p className="hint">{t("kitEmpty")}</p>}
+            </div>
+          )}
+
           <div className="wizard-actions">
-            <button className="btn ghost" onClick={() => setEquipment([])}>
-              {t("clearSel")}
-            </button>
-            <button className="btn ghost" onClick={() => setEquipment(choices)}>
-              {t("selectAll")}
-            </button>
             <button
               className={`btn primary lg${busy ? " loading" : ""}`}
               onClick={generate}
-              disabled={busy}
+              disabled={busy || (picking && equipment.length === 0)}
               aria-busy={busy}
             >
               {busy && <span className="btn-spinner" aria-hidden="true" />}
@@ -389,6 +382,11 @@ export function RoutineWizard({
             {tSplit(plan.split, lang)} · {t("perWeek", { n: plan.daysPerWeek })} ·{" "}
             {tGoal(plan.goal, lang)} · {tLevel(plan.level, lang)}
           </p>
+          {!!plan.missing?.length && (
+            <p className="hint">
+              {t("planMissing", { list: plan.missing.map((slot) => tv(slot)).join(", ") })}
+            </p>
+          )}
           {!user && <p className="hint">{t("saveNeedsAccount")}</p>}
           {error && (
             <p className="form-error" role="alert">

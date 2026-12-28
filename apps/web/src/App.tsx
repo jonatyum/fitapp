@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchMeta, fetchMuscleCounts } from "./api";
+import { apiDeleteSession, fetchMeta, fetchMuscleCounts } from "./api";
 import type { UIKey } from "./i18n/ui";
 import type { ExercisePreview, Meta, Routine } from "./types";
 import { useI18n } from "./i18n/I18nContext";
@@ -8,6 +8,7 @@ import { PATHS, VIEW_BY_PATH, type View } from "./routes";
 import { useTheme } from "./theme";
 import { useExerciseList } from "./useExerciseList";
 import { useAuth } from "./auth/AuthContext";
+import { clearDraft, createDraft, hasProgress, readDraft, writeDraft } from "./workoutDraft";
 import { LanguageMenu } from "./components/LanguageMenu";
 import { AccountMenu } from "./components/AccountMenu";
 import { ExerciseCard, SkeletonCard } from "./components/ExerciseCard";
@@ -26,6 +27,7 @@ import { TodayView } from "./components/TodayView";
 import { WorkoutLogger } from "./components/WorkoutLogger";
 import { ProgressView } from "./components/ProgressView";
 import { PlansView } from "./components/PlansView";
+import { ConfirmDialog } from "./components/ConfirmDialog";
 import { Icon, type IconName } from "./components/ui/Icon";
 import { Logo } from "./components/ui/Logo";
 
@@ -55,18 +57,19 @@ export function App() {
   const [authOpen, setAuthOpen] = useState(false);
   /** lista o cuerpo: dos pieles del mismo catálogo */
   const [mode, setMode] = useState<"list" | "body">("list");
-  /** non-null while a workout is being logged */
-  const [workout, setWorkout] = useState<{ routine: Routine; dayIndex: number } | null>(null);
+  const [replacing, setReplacing] = useState<{ routine: Routine; dayIndex: number } | null>(null);
 
   const path = usePath();
   const view = VIEW_BY_PATH[path] ?? "today";
+  const draft = view === "workout" && user ? readDraft(user.id) : null;
+  const noWorkout = view === "workout" && !draft;
 
   useEffect(() => {
     // Una ruta desconocida cae a Hoy, y /workout sin entrenamiento en curso
-    // (una recarga, por ejemplo) vuelve al plan. Sin cuenta no hay plan que
+    // vuelve al plan. Sin cuenta no hay plan que
     // enseñar: la pestaña lleva al asistente, que es el camino de activación.
     if (!VIEW_BY_PATH[path]) navigate(PATHS.today, { replace: true });
-    else if (view === "workout" && !workout) navigate(PATHS.routine, { replace: true });
+    else if (noWorkout && ready) navigate(PATHS.routine, { replace: true });
     else if (view === "routine" && ready && !user) navigate(PATHS.wizard, { replace: true });
     // Los ajustes son de una cuenta: sin sesión, "Yo" es donde se crea.
     else if (view === "settings" && ready && !user) navigate(PATHS.me, { replace: true });
@@ -78,7 +81,7 @@ export function App() {
     else if (view === "admin" && ready && user?.role !== "admin") {
       navigate(PATHS.today, { replace: true });
     }
-  }, [path, view, workout, ready, user, paidPlans]);
+  }, [path, view, noWorkout, ready, user, paidPlans]);
 
   const [q, setQ] = useState("");
   const [filters, setFilters] = useState<FilterState>({
@@ -118,12 +121,24 @@ export function App() {
   };
 
   const startWorkout = (routine: Routine, dayIndex: number) => {
-    setWorkout({ routine, dayIndex });
+    if (!user) return;
+    const current = readDraft(user.id);
+    if (current?.dayId !== routine.days[dayIndex].id) {
+      if (current && hasProgress(current)) return setReplacing({ routine, dayIndex });
+      beginWorkout(routine, dayIndex);
+    }
     navigate(PATHS.workout);
   };
 
+  const beginWorkout = (routine: Routine, dayIndex: number) => {
+    if (!user) return;
+    const old = readDraft(user.id);
+    if (old?.sessionId) apiDeleteSession(old.sessionId).catch(() => {});
+    clearDraft();
+    writeDraft(createDraft(user.id, routine, dayIndex));
+  };
+
   const go = (next: View) => {
-    setWorkout(null);
     navigate(PATHS[next]);
   };
 
@@ -265,7 +280,6 @@ export function App() {
         {view === "wizard" && (
           <div className="container narrow">
             <RoutineWizard
-              meta={meta}
               onOpenExercise={setSelected}
               onRequireAuth={() => setAuthOpen(true)}
               onCancel={() => navigate(user ? PATHS.routine : PATHS.today)}
@@ -332,20 +346,14 @@ export function App() {
           </div>
         )}
 
-        {view === "workout" && workout && (
+        {draft && (
           <div className="container narrow">
             <WorkoutLogger
-              routine={workout.routine}
-              dayIndex={workout.dayIndex}
+              key={`${draft.dayId}-${draft.startedAt}`}
+              initial={draft}
               onOpenExercise={setSelected}
-              onCancel={() => {
-                setWorkout(null);
-                navigate(PATHS.routine);
-              }}
-              onDone={() => {
-                setWorkout(null);
-                navigate(PATHS.today);
-              }}
+              onCancel={() => navigate(PATHS.routine)}
+              onDone={() => navigate(PATHS.today)}
             />
           </div>
         )}
@@ -365,6 +373,18 @@ export function App() {
         ))}
       </nav>
 
+      {replacing && (
+        <ConfirmDialog
+          message={t("replaceWorkout")}
+          confirmLabel={t("replaceConfirm")}
+          onCancel={() => setReplacing(null)}
+          onConfirm={() => {
+            beginWorkout(replacing.routine, replacing.dayIndex);
+            setReplacing(null);
+            navigate(PATHS.workout);
+          }}
+        />
+      )}
       {selected && <ExerciseDetail ex={selected} onClose={() => setSelected(null)} />}
       {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
     </>

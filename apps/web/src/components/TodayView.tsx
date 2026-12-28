@@ -6,25 +6,17 @@ import { tDayLabel } from "../i18n/plan";
 import { pendingTrigger, type PaywallTrigger } from "../paywall";
 import { navigate } from "../router";
 import { PATHS } from "../routes";
+import { minutesOf } from "../sessionTime";
+import { readDraft } from "../workoutDraft";
 import { PaywallDialog } from "./PaywallDialog";
-import type { Routine, RoutineDay, StatsSummary, WorkoutSession } from "../types";
+import type { Routine, StatsSummary, WorkoutSession } from "../types";
 import { GuideInvite } from "./GuideInvite";
 import { Icon } from "./ui/Icon";
 import { DisplayHeading } from "./ui/DisplayHeading";
 import { Tally } from "./ui/Tally";
 import { TallyMural } from "./ui/TallyMural";
 
-/** Trabajo por serie, aparte del descanso prescrito. Sostiene un "≈", no más. */
-const SET_WORK_SEC = 45;
-
 const STREAK_GROUP = 5;
-
-// Descansos entre series, no después de la última: contarlos todos añadía casi
-// un cuarto de hora de gimnasio imaginario.
-const minutesOf = (day: RoutineDay) =>
-  Math.round(
-    day.exercises.reduce((s, e) => s + e.sets * SET_WORK_SEC + (e.sets - 1) * e.restSec, 0) / 60,
-  );
 
 /**
  * El plan no tiene calendario: la rutina es una rotación de días. El que toca
@@ -154,6 +146,9 @@ export function TodayView({
   }
 
   const day = routine.days[dayIndex];
+  const draft = user && readDraft(user.id);
+  const weekGoal = routine.daysPerWeek;
+  const weekDone = summary?.sessionsThisWeek ?? 0;
   const dateFmt = new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long" });
 
   return (
@@ -177,10 +172,16 @@ export function TodayView({
           ))}
         </div>
         <p className="hint">
-          {t("exercisesN", { n: day.exercises.length })} · {t("todayAboutMin", { n: minutesOf(day) })}
+          {t("exercisesN", { n: day.exercises.length })} · {t("todayAboutMin", { n: minutesOf(day.exercises) })}
         </p>
+        {draft && (
+          <button className="btn primary lg block" onClick={() => navigate(PATHS.workout)}>
+            <Icon name="play" size={20} />
+            {t("continueWorkout")}
+          </button>
+        )}
         <button
-          className={`btn ${doneToday ? "secondary" : "primary"} lg block`}
+          className={`btn ${draft || doneToday ? "secondary" : "primary"} lg block`}
           onClick={() => onStartWorkout(routine, dayIndex)}
         >
           <Icon name="play" size={20} />
@@ -208,8 +209,14 @@ export function TodayView({
               />
             </div>
             <div className="stat">
-              <span className="stat-value">{summary.sessionsThisWeek}</span>
-              <span className="stat-label">{t("todayWeekSessions")}</span>
+              <span className="stat-value">
+                {weekDone >= weekGoal && <Icon name="check-circle" size={20} />}
+                {t("todayGoalValue", { n: weekDone, total: weekGoal })}
+              </span>
+              <span className="stat-label">
+                {t(weekDone >= weekGoal ? "todayGoalDone" : "todayGoal")}
+              </span>
+              <Tally total={weekGoal} done={Math.min(weekDone, weekGoal)} />
             </div>
             <div className="stat">
               <span className="stat-value">

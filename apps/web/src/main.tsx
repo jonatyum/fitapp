@@ -8,6 +8,9 @@ import { AuthProvider } from "./auth/AuthContext";
 import { AuthGate } from "./auth/AuthGate";
 import { ThemeProvider } from "./theme";
 import { ToastProvider } from "./components/ui/Toast";
+import { listenForInstall } from "./install";
+
+listenForInstall();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

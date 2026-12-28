@@ -4,6 +4,7 @@ import { requireAuth, userId } from "./auth.js";
 import { isRole, requireAdmin } from "./roles.js";
 import { CLOSED_BETA, normalizeEmail } from "./beta.js";
 import { entitlementOf } from "./billing/subscriptions.js";
+import { funnelOf } from "./metrics.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -64,6 +65,24 @@ export function registerAdmin(app: FastifyInstance) {
       select: userSelect,
     });
     return users.map(publicAdminUser);
+  });
+
+  app.get("/admin/metrics", admin, async () => {
+    const users = await prisma.user.findMany({
+      where: { role: "client" },
+      select: {
+        _count: { select: { routines: true } },
+        sessions: { where: { finishedAt: { not: null } }, select: { startedAt: true } },
+      },
+    });
+    return {
+      steps: funnelOf(
+        users.map((u) => ({
+          routines: u._count.routines,
+          finishedAt: u.sessions.map((s) => s.startedAt),
+        })),
+      ),
+    };
   });
 
   /**

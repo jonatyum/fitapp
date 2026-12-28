@@ -11,6 +11,7 @@ import {
   type Level,
   type Place,
 } from "./generator.js";
+import { generateGymRoutine, gymAlternatives, sessionMinutesOf } from "./gymProgram.js";
 
 interface GenerateBody {
   goal?: string;
@@ -19,6 +20,7 @@ interface GenerateBody {
   equipment?: string[];
   /** "home" narrows the pool to the home kit; anything else means the gym. */
   place?: string;
+  minutes?: number;
 }
 
 interface SaveExercise {
@@ -75,19 +77,21 @@ export function registerRoutines(app: FastifyInstance) {
    * user data.
    */
   app.post<{ Body: GenerateBody }>("/routines/generate", async (req, reply) => {
-    const { goal, level, daysPerWeek, equipment, place } = req.body ?? {};
+    const { goal, level, daysPerWeek, equipment, place, minutes } = req.body ?? {};
     if (!isGoal(goal) || !isLevel(level)) {
       return reply.code(400).send({ error: "invalid_goal_or_level" });
     }
-    return generateRoutine({
+    const input = {
       goal,
       level,
       daysPerWeek: Number(daysPerWeek ?? 3),
       equipment: Array.isArray(equipment) ? equipment : [],
-      // An unrecognised value falls back to the gym rather than 400ing: the
-      // field is additive and old clients do not send it at all.
-      place: isPlace(place) ? place : "gym",
-    });
+    };
+    // An unrecognised value falls back to the gym rather than 400ing: the
+    // field is additive and old clients do not send it at all.
+    return place === "home"
+      ? generateRoutine({ ...input, place })
+      : generateGymRoutine({ ...input, minutes: sessionMinutesOf(minutes) });
   });
 
   app.get("/routines", auth, async (req) => {
@@ -187,6 +191,7 @@ export function registerRoutines(app: FastifyInstance) {
   app.post<{
     Body: {
       slot?: string;
+      exerciseId?: string;
       level?: string;
       equipment?: string[];
       place?: string;
@@ -198,14 +203,17 @@ export function registerRoutines(app: FastifyInstance) {
     if (!b?.slot || typeof b.slot !== "string" || !isLevel(b.level)) {
       return reply.code(400).send({ error: "invalid_alternatives" });
     }
-    const items = await alternativesFor({
+    const input = {
       slot: b.slot,
       level: b.level,
       equipment: Array.isArray(b.equipment) ? b.equipment : [],
-      place: isPlace(b.place) ? b.place : undefined,
       exclude: Array.isArray(b.exclude) ? b.exclude : [],
       limit: typeof b.limit === "number" ? b.limit : undefined,
-    });
+    };
+    const items =
+      b.place === "home"
+        ? await alternativesFor({ ...input, place: "home" })
+        : await gymAlternatives({ ...input, exerciseId: b.exerciseId });
     return { items };
   });
 

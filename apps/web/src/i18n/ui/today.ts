@@ -12,10 +12,12 @@ export type TodayKey =
   | "todayHeroCta"
   | "todayExplore"
   | "todayNoPlanText"
-  | "todayWeekSessions"
   | "todayWeekVolume"
   | "todaySeeProgress"
-  | "todaySeePlan";
+  | "todaySeePlan"
+  | "todayGoal"
+  | "todayGoalDone"
+  | "todayGoalValue";
 
 export const today: Record<Lang, Record<TodayKey, string>> = {
   en: {
@@ -27,14 +29,16 @@ export const today: Record<Lang, Record<TodayKey, string>> = {
     todayAboutMin: "≈ {n} min",
     todayHeroTitle: "Your week's plan, built for you",
     todayHeroText:
-      "Answer five questions and we build it around the kit you actually have. No account needed.",
+      "Answer five questions and we build it around the machines in your gym.",
     todayHeroCta: "Build my plan",
     todayExplore: "Browse exercises",
     todayNoPlanText: "Build one and today's workout shows up right here.",
-    todayWeekSessions: "This week",
     todayWeekVolume: "Volume this week",
     todaySeeProgress: "See progress",
     todaySeePlan: "See the full plan",
+    todayGoal: "Weekly goal",
+    todayGoalDone: "Goal reached",
+    todayGoalValue: "{n} of {total}",
   },
   es: {
     todayTitle: "Hoy",
@@ -45,13 +49,15 @@ export const today: Record<Lang, Record<TodayKey, string>> = {
     todayAboutMin: "≈ {n} min",
     todayHeroTitle: "Tu plan de la semana, hecho para ti",
     todayHeroText:
-      "Responde cinco preguntas y lo armamos con el equipo que tengas. No hace falta cuenta.",
+      "Responde cinco preguntas y lo armamos con las máquinas de tu gimnasio.",
     todayHeroCta: "Crear mi plan",
     todayExplore: "Ver ejercicios",
     todayNoPlanText: "Crea uno y aquí mismo aparecerá lo que toca hoy.",
-    todayWeekSessions: "Esta semana",
     todayWeekVolume: "Volumen de la semana",
     todaySeeProgress: "Ver progreso",
     todaySeePlan: "Ver el plan completo",
+    todayGoal: "Meta de la semana",
+    todayGoalDone: "Meta cumplida",
+    todayGoalValue: "{n} de {total}",
   },
 };

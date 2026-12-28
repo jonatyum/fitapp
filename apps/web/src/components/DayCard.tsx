@@ -2,6 +2,7 @@ import { mediaUrl } from "../api";
 import { useI18n } from "../i18n/I18nContext";
 import { tDayLabel } from "../i18n/plan";
 import { translateName } from "../i18n/translateName";
+import { isCardio, minutesOf } from "../sessionTime";
 import { Icon } from "./ui/Icon";
 import type { ExercisePreview, Prescription } from "../types";
 
@@ -45,6 +46,7 @@ export function DayCard({
         <div>
           <span className="daycard-index">{t("dayN", { n: index + 1 })}</span>
           <h3>{tDayLabel(day.label, lang)}</h3>
+          <p className="hint">{t("todayAboutMin", { n: minutesOf(day.exercises) })}</p>
           <div className="daycard-focus">
             {day.focus.map((f) => (
               <span key={f} className="badge soft">
@@ -77,9 +79,11 @@ export function DayCard({
               </span>
               <span className="exrow-dose">
                 <strong>
-                  {e.sets} × {e.repsMin}–{e.repsMax}
+                  {isCardio(e.slot)
+                    ? t("minutesRange", { a: e.repsMin, b: e.repsMax })
+                    : `${e.sets} × ${e.repsMin}–${e.repsMax}`}
                 </strong>
-                <small>{t("restN", { n: e.restSec })}</small>
+                {!isCardio(e.slot) && <small>{t("restN", { n: e.restSec })}</small>}
               </span>
             </button>
             {onSwap && (

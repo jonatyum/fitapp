@@ -11,14 +11,13 @@ export interface FilterState {
   equipment: string;
   /** comma-separated muscle keys set from the muscle map (target + secondary) */
   muscle: string;
-  /** "home" | "bodyweight" | "" — the train-at-home shortcuts */
+  /** "gym" | "home" | "" */
   tag: string;
 }
 
-/** Front-and-centre shortcuts: most people here train at home, not in a gym. */
 const TAGS: { id: string; icon: IconName; label: UIKey }[] = [
+  { id: "gym", icon: "dumbbell", label: "tagGym" },
   { id: "home", icon: "home", label: "tagHome" },
-  { id: "bodyweight", icon: "body", label: "tagBodyweight" },
 ];
 
 export function FilterBar({

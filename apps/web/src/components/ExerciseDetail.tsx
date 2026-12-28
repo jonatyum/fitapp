@@ -62,7 +62,7 @@ export function ExerciseDetail({
 
         <div className="exercise-info">
           <div className="meta-row">
-            <span className="badge brand">{tv(ex.target)}</span>
+            <span className="badge brand">{tv(ex.primaryMuscle ?? ex.target)}</span>
             <span className="badge soft">{tv(ex.bodyPart)}</span>
             <span className="badge soft">{tv(ex.equipment)}</span>
           </div>

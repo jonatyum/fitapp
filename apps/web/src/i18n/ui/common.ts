@@ -27,7 +27,11 @@ export type CommonKey =
   | "themeToDark"
   | "account"
   | "mainNav"
-  | "loadError";
+  | "loadError"
+  | "installTitle"
+  | "installLead"
+  | "installIos"
+  | "installAction";
 
 export const common: Record<Lang, Record<CommonKey, string>> = {
   en: {
@@ -59,6 +63,10 @@ export const common: Record<Lang, Record<CommonKey, string>> = {
     account: "Account",
     mainNav: "Main",
     loadError: "We couldn't load this. Try again.",
+    installTitle: "Keep Una Más on your home screen",
+    installLead: "It opens like an app, no page to look for.",
+    installIos: "In Safari, tap Share and then “Add to Home Screen”.",
+    installAction: "Install",
   },
   es: {
     tagline: "¿La última? Una más.",
@@ -89,5 +97,9 @@ export const common: Record<Lang, Record<CommonKey, string>> = {
     account: "Cuenta",
     mainNav: "Principal",
     loadError: "No pudimos cargar esto. Vuelve a intentar.",
+    installTitle: "Lleva Una Más en tu pantalla de inicio",
+    installLead: "Se abre como una app, sin buscar la página.",
+    installIos: "En Safari, toca Compartir y luego «Agregar a inicio».",
+    installAction: "Instalar",
   },
 };

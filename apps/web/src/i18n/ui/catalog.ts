@@ -17,14 +17,14 @@ export type CatalogKey =
   | "equipmentLabel"
   | "bodyPartLabel"
   | "tagHome"
-  | "tagBodyweight"
   | "filterAll"
   | "filterSearch"
   | "removeFilter"
   | "bodyPartFilters"
   | "mapFront"
   | "mapBack"
-  | "mapHint";
+  | "mapHint"
+  | "tagGym";
 
 export const catalog: Record<Lang, Record<CatalogKey, string>> = {
   en: {
@@ -44,7 +44,6 @@ export const catalog: Record<Lang, Record<CatalogKey, string>> = {
     equipmentLabel: "Equipment",
     bodyPartLabel: "Body part",
     tagHome: "At home",
-    tagBodyweight: "No gym",
 
     filterAll: "All",
     filterSearch: "Search…",
@@ -53,6 +52,7 @@ export const catalog: Record<Lang, Record<CatalogKey, string>> = {
     mapFront: "Front",
     mapBack: "Back",
     mapHint: "Pick a muscle",
+    tagGym: "Recommended",
   },
   es: {
     searchPlaceholder: "Buscar ejercicios…",
@@ -71,7 +71,6 @@ export const catalog: Record<Lang, Record<CatalogKey, string>> = {
     equipmentLabel: "Equipo",
     bodyPartLabel: "Parte del cuerpo",
     tagHome: "En casa",
-    tagBodyweight: "Sin equipo",
 
     filterAll: "Todos",
     filterSearch: "Buscar…",
@@ -80,5 +79,6 @@ export const catalog: Record<Lang, Record<CatalogKey, string>> = {
     mapFront: "Frente",
     mapBack: "Espalda",
     mapHint: "Elige un músculo",
+    tagGym: "Recomendados",
   },
 };
