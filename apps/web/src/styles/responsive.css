@@ -30,6 +30,7 @@
   .today-stats .streak { grid-column: auto; }
   .stat-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .wizard-actions { flex-direction: row; flex-wrap: wrap; }
+  .choice-pairs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .wizard-actions .btn.primary { margin-left: auto; }
   .logger-actions .btn { flex: 0 0 auto; }
   .plan-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
@@ -115,6 +116,7 @@
      empujaban el tema y la cuenta fuera de la pantalla. */
   .tabbar { display: none; }
   .app-main { padding-bottom: var(--space-12); }
+  .resttimer { bottom: var(--space-6); }
   .toast-stack { bottom: var(--space-6); }
   .navtabs { display: flex; }
 

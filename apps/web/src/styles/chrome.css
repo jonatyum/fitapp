@@ -386,7 +386,6 @@
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
-  text-transform: capitalize;
 }
 
 /* ── Detalle de ejercicio ──────────────────────────────────────────────── */

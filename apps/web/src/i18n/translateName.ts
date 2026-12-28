@@ -1,6 +1,7 @@
 import type { Lang } from "./languages";
 import { VOCAB } from "./vocab";
 import { NAME_TOKENS } from "./nameTokens";
+import { EXERCISE_NAMES } from "./exerciseNames";
 
 type NonEn = Exclude<Lang, "en">;
 
@@ -41,7 +42,9 @@ const TOKEN_RE = /^([^\p{L}\p{N}]*)([\p{L}\p{N}][\p{L}\p{N}'/-]*)?([^\p{L}\p{N}]
  * approximate by design — this is an offline, dictionary-based translation.
  */
 export function translateName(name: string, lang: Lang): string {
-  if (lang === "en") return name;
+  const curated = EXERCISE_NAMES[name];
+  if (curated) return curated[lang];
+  if (lang === "en") return name.charAt(0).toUpperCase() + name.slice(1);
   const l = lang as NonEn;
 
   const out = name

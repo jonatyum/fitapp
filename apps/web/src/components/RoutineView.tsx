@@ -15,7 +15,9 @@ import type { Alternative, ExercisePreview, Routine, RoutineSummary } from "../t
 import { ConfirmDialog } from "./ConfirmDialog";
 import { DayCard, type DayExercise } from "./DayCard";
 import { ExerciseSwap } from "./ExerciseSwap";
+import { ReminderDialog } from "./ReminderDialog";
 import { Icon } from "./ui/Icon";
+import { minutesOf } from "../sessionTime";
 
 export function RoutineView({
   onStartWorkout,
@@ -37,6 +39,7 @@ export function RoutineView({
     rowId: string;
     current: DayExercise;
   } | null>(null);
+  const [reminding, setReminding] = useState(false);
   const [swapBusy, setSwapBusy] = useState<string | null>(null);
   const [swapError, setSwapError] = useState<string | null>(null);
 
@@ -127,10 +130,16 @@ export function RoutineView({
             {tGoal(current.goal, lang)} · {tLevel(current.level, lang)}
           </p>
         </div>
-        <button className="btn primary" onClick={() => navigate(PATHS.wizard)}>
-          <Icon name="plus" size={18} />
-          {t("newRoutine")}
-        </button>
+        <div className="routine-actions">
+          <button className="btn secondary" onClick={() => setReminding(true)}>
+            <Icon name="calendar" size={18} />
+            {t("reminderAction")}
+          </button>
+          <button className="btn primary" onClick={() => navigate(PATHS.wizard)}>
+            <Icon name="plus" size={18} />
+            {t("newRoutine")}
+          </button>
+        </div>
       </header>
 
       <div className="daylist">
@@ -177,6 +186,14 @@ export function RoutineView({
             ))}
           </ul>
         </>
+      )}
+
+      {reminding && (
+        <ReminderDialog
+          daysPerWeek={current.daysPerWeek}
+          minutes={Math.max(...current.days.map((d) => minutesOf(d.exercises)))}
+          onClose={() => setReminding(false)}
+        />
       )}
 
       {pendingDelete && (

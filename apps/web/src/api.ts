@@ -19,6 +19,8 @@ import type {
   Stats,
   StatsSummary,
   Subscription,
+  Suggestion,
+  UsageStep,
   User,
   WorkoutSession,
 } from "./types";
@@ -162,7 +164,7 @@ export interface GenerateInput {
   level: Level;
   daysPerWeek: number;
   equipment: string[];
-  place: Place;
+  minutes: number;
 }
 
 export const apiGenerateRoutine = (input: GenerateInput) =>
@@ -207,6 +209,7 @@ export const apiDeleteRoutine = (id: string) =>
  * routine id yet) and a saved routine both use it.
  */
 export const apiAlternatives = (input: {
+  exerciseId: string;
   slot: string;
   level: Level;
   equipment: string[];
@@ -250,6 +253,14 @@ export const apiSaveSession = (
   body: { sets: SetInput[]; notes?: string; finish?: boolean },
 ) => request<WorkoutSession>(`/sessions/${id}`, { method: "PUT", body: JSON.stringify(body) });
 
+export const apiSuggestions = (
+  items: { exerciseId: string; sets: number; repsMin: number; repsMax: number }[],
+) =>
+  request<{ items: Suggestion[] }>("/sessions/suggestions", {
+    method: "POST",
+    body: JSON.stringify({ items }),
+  }).then((r) => r.items);
+
 export const apiSessions = (limit = 30) =>
   request<WorkoutSession[]>(`/sessions?limit=${limit}`);
 
@@ -287,6 +298,9 @@ export const apiSetUserRole = (id: string, role: string) =>
     method: "PATCH",
     body: JSON.stringify({ role }),
   });
+
+export const apiAdminMetrics = () =>
+  request<{ steps: UsageStep[] }>("/admin/metrics").then((r) => r.steps);
 
 export const apiAdminInvites = () =>
   request<{ closedBeta: boolean; invites: AdminInvite[] }>("/admin/invites");

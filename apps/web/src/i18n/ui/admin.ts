@@ -49,7 +49,17 @@ export type AdminKey =
   | "adminStatusReview"
   | "adminStatusPaid"
   | "adminStatusFailed"
-  | "adminStatusExpired";
+  | "adminStatusExpired"
+  | "adminUsage"
+  | "adminUsageLead"
+  | "usage_accounts"
+  | "usage_plan"
+  | "usage_first"
+  | "usage_second"
+  | "usage_returned"
+  | "usage_fourthWeek"
+  | "usageOf"
+  | "usageWaiting";
 
 export const admin: Record<Lang, Record<AdminKey, string>> = {
   en: {
@@ -102,6 +112,16 @@ export const admin: Record<Lang, Record<AdminKey, string>> = {
     adminStatusPaid: "Paid",
     adminStatusFailed: "Rejected",
     adminStatusExpired: "Expired",
+    adminUsage: "Usage",
+    adminUsageLead: "Client accounts. Administrators are left out.",
+    usage_accounts: "Accounts created",
+    usage_plan: "Built a plan",
+    usage_first: "First workout",
+    usage_second: "Second workout",
+    usage_returned: "Still training after 1 week",
+    usage_fourthWeek: "Still training in week 4",
+    usageOf: "{n} of {total}",
+    usageWaiting: "Nobody has been here that long yet",
   },
   es: {
     adminTitle: "Administración",
@@ -153,5 +173,15 @@ export const admin: Record<Lang, Record<AdminKey, string>> = {
     adminStatusPaid: "Cobrado",
     adminStatusFailed: "Rechazado",
     adminStatusExpired: "Caducado",
+    adminUsage: "Uso",
+    adminUsageLead: "Cuentas de clientes. Los administradores no cuentan.",
+    usage_accounts: "Cuentas creadas",
+    usage_plan: "Crearon un plan",
+    usage_first: "Primer entrenamiento",
+    usage_second: "Segundo entrenamiento",
+    usage_returned: "Siguen tras 1 semana",
+    usage_fourthWeek: "Siguen en la 4.ª semana",
+    usageOf: "{n} de {total}",
+    usageWaiting: "Aún no hay nadie con ese tiempo",
   },
 };

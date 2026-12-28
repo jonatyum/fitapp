@@ -13,6 +13,7 @@ import { registerAdmin } from "./admin.js";
 import { registerAccessGuard } from "./access.js";
 import { assertBetaConfig } from "./beta.js";
 import { EXERCISE_TAGS, isExerciseTag } from "./equipmentTags.js";
+import { GYM_IDS } from "./gymCatalog.js";
 
 const app = Fastify({ logger: true, trustProxy: trustProxyOption() });
 
@@ -98,6 +99,7 @@ app.get<{ Querystring: ExerciseQuery }>("/exercises", async (req) => {
     // Goes through AND so it narrows an explicit `equipment` instead of
     // colliding with it on the same key.
     ...(tagEquipment ? { AND: [{ equipment: { in: [...tagEquipment] } }] } : {}),
+    ...(tag === "gym" ? { id: { in: GYM_IDS } } : {}),
     ...(target ? { target } : {}),
     // `muscle` matches the primary target OR any secondary muscle — used by the
     // interactive muscle map.

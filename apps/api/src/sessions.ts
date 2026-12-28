@@ -4,6 +4,8 @@ import { prisma } from "./db.js";
 import { requireAuth, userId } from "./auth.js";
 import { PAID_PLANS } from "./billing/plans.js";
 import { entitlementFor, requirePro } from "./billing/subscriptions.js";
+import { isAssisted } from "./gymCatalog.js";
+import { suggest, type LoggedSet, type Target } from "./progression.js";
 
 interface SetInput {
   exerciseId: string;
@@ -11,6 +13,12 @@ interface SetInput {
   reps: number;
   weight?: number;
 }
+
+interface SuggestionItem extends Target {
+  exerciseId: string;
+}
+
+const MAX_SUGGESTIONS = 20;
 
 /** Monday 00:00 of the week a date falls in, as YYYY-MM-DD. */
 function weekStart(d: Date): string {
@@ -35,8 +43,27 @@ const sessionInclude = {
   routine: { select: { id: true, name: true } },
 } satisfies Prisma.WorkoutSessionInclude;
 
-const volumeOf = (sets: { reps: number; weight: number }[]) =>
-  sets.reduce((v, s) => v + s.reps * s.weight, 0);
+const loadOf = (s: { exerciseId: string; reps: number; weight: number }) =>
+  isAssisted(s.exerciseId) ? 0 : s.reps * s.weight;
+
+const volumeOf = (sets: { exerciseId: string; reps: number; weight: number }[]) =>
+  sets.reduce((v, s) => v + loadOf(s), 0);
+
+async function lastSetsOf(uid: string, exerciseId: string) {
+  const session = await prisma.workoutSession.findFirst({
+    where: { userId: uid, finishedAt: { not: null }, sets: { some: { exerciseId } } },
+    orderBy: { startedAt: "desc" },
+    select: {
+      startedAt: true,
+      sets: {
+        where: { exerciseId },
+        orderBy: { setNumber: "asc" },
+        select: { reps: true, weight: true, exercise: { select: { equipment: true } } },
+      },
+    },
+  });
+  return session;
+}
 
 export function registerSessions(app: FastifyInstance) {
   const auth = { preHandler: requireAuth };
@@ -86,6 +113,25 @@ export function registerSessions(app: FastifyInstance) {
       volume: volumeOf(s.sets),
       setCount: s.sets.length,
     }));
+  });
+
+  app.post<{ Body: { items?: SuggestionItem[] } }>("/sessions/suggestions", auth, async (req) => {
+    const uid = userId(req);
+    const items = (Array.isArray(req.body?.items) ? req.body.items : [])
+      .filter((i) => typeof i?.exerciseId === "string")
+      .slice(0, MAX_SUGGESTIONS);
+
+    const found = await Promise.all(
+      items.map(async (item) => {
+        const last = await lastSetsOf(uid, item.exerciseId);
+        if (!last) return null;
+        const sets: LoggedSet[] = last.sets.map(({ reps, weight }) => ({ reps, weight }));
+        const assisted = isAssisted(item.exerciseId);
+        const next = suggest(sets, item, last.sets[0].exercise.equipment, assisted);
+        return next && { exerciseId: item.exerciseId, at: last.startedAt, sets, assisted, ...next };
+      }),
+    );
+    return { items: found.filter((f) => f !== null) };
   });
 
   app.get<{ Params: { id: string } }>("/sessions/:id", auth, async (req, reply) => {
@@ -167,7 +213,7 @@ export function registerSessions(app: FastifyInstance) {
           finishedAt: { not: null },
           startedAt: { gte: new Date(`${thisWeek}T00:00:00Z`) },
         },
-        select: { sets: { select: { reps: true, weight: true } } },
+        select: { sets: { select: { exerciseId: true, reps: true, weight: true } } },
       }),
     ]);
 
@@ -217,7 +263,7 @@ export function registerSessions(app: FastifyInstance) {
       w.sessions += 1;
 
       for (const set of s.sets) {
-        const vol = set.reps * set.weight;
+        const vol = loadOf(set);
         totalVolume += vol;
         totalSets += 1;
         totalReps += set.reps;
@@ -237,7 +283,7 @@ export function registerSessions(app: FastifyInstance) {
         e.volume += vol;
         e.sets += 1;
         const rm = est1rm(set.weight, set.reps);
-        if (rm > e.best1rm) {
+        if (!isAssisted(set.exerciseId) && rm > e.best1rm) {
           e.best1rm = rm;
           e.bestWeight = set.weight;
           e.bestReps = set.reps;

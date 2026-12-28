@@ -9,6 +9,7 @@ export interface ExercisePreview {
   bodyPart: string;
   equipment: string;
   target: string;
+  primaryMuscle?: string | null;
   secondaryMuscles: string[];
   image: string;
   gifUrl: string;
@@ -80,6 +81,8 @@ export interface GeneratedRoutine {
   split: string;
   equipment: string[];
   place: Place;
+  minutes?: number;
+  missing?: string[];
   days: GeneratedDay[];
 }
 
@@ -175,6 +178,22 @@ export interface Stats {
   weekly: { week: string; volume: number; sessions: number }[];
   topExercises: { exerciseId: string; name: string; image: string; volume: number; sets: number }[];
   records: { exerciseId: string; name: string; bestWeight: number; bestReps: number; est1rm: number }[];
+}
+
+export interface Suggestion {
+  exerciseId: string;
+  at: string;
+  sets: { reps: number; weight: number }[];
+  assisted: boolean;
+  advice: "up" | "hold" | "down" | "reps";
+  weight: number;
+  reps: number;
+}
+
+export interface UsageStep {
+  id: "accounts" | "plan" | "first" | "second" | "returned" | "fourthWeek";
+  count: number;
+  of: number;
 }
 
 // ── Subscriptions ───────────────────────────────────────────────────────────

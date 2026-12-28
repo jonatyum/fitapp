@@ -4,6 +4,7 @@ import { useI18n } from "../i18n/I18nContext";
 import type { UIKey } from "../i18n/ui";
 import { navigate } from "../router";
 import { PATHS } from "../routes";
+import { InstallCard } from "./InstallCard";
 import { Icon, type IconName } from "./ui/Icon";
 
 /** Cuarta pestaña: identidad y los destinos que salieron de la barra. */
@@ -76,6 +77,8 @@ export function MeView({ onSignIn }: { onSignIn: () => void }) {
           <p className="hint">{user.email}</p>
         </div>
       </header>
+
+      <InstallCard />
 
       {links}
 

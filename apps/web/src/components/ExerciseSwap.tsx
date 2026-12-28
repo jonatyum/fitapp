@@ -23,6 +23,7 @@ export function ExerciseSwap({
   exclude,
   busy = false,
   error = null,
+  note,
   onPick,
   onClose,
 }: {
@@ -35,6 +36,7 @@ export function ExerciseSwap({
   exclude: string[];
   busy?: boolean;
   error?: string | null;
+  note?: string;
   onPick: (ex: Alternative) => void;
   onClose: () => void;
 }) {
@@ -46,7 +48,7 @@ export function ExerciseSwap({
     let alive = true;
     setItems(null);
     setFailed(false);
-    apiAlternatives({ slot, level, equipment, place, exclude })
+    apiAlternatives({ exerciseId: current.id, slot, level, equipment, place, exclude })
       .then((r) => alive && setItems(r))
       .catch(() => alive && setFailed(true));
     return () => {
@@ -54,7 +56,7 @@ export function ExerciseSwap({
     };
     // `exclude` es un array nuevo en cada render del padre; su contenido es lo
     // que importa, no la identidad.
-  }, [slot, level, place, equipment.join(","), exclude.join(",")]);
+  }, [current.id, slot, level, place, equipment.join(","), exclude.join(",")]);
 
   const fitting = items?.filter((e) => e.fitsKit) ?? [];
   const others = items?.filter((e) => !e.fitsKit) ?? [];
@@ -66,7 +68,7 @@ export function ExerciseSwap({
         <span className="exrow-main">
           <span className="exrow-name">{translateName(ex.name, lang)}</span>
           <span className="exrow-meta">
-            {tv(ex.target)} · {tv(ex.equipment)}
+            {tv(ex.primaryMuscle ?? ex.target)} · {tv(ex.equipment)}
           </span>
         </span>
         <span className="swap-pick" aria-hidden="true">
@@ -81,6 +83,7 @@ export function ExerciseSwap({
       <p className="swap-current">
         {t("swapCurrent")} <strong>{translateName(current.name, lang)}</strong>
       </p>
+      {note && <p className="swap-note">{note}</p>}
 
       {error && (
         <p className="field-error" role="alert">

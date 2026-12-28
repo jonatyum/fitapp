@@ -35,21 +35,21 @@ export const GUIDE: Record<GuideTopic, Topic> = {
         en: "Today opens on the workout that is up next: which day of your plan it is, what it trains and how many exercises it has. From there you start training in one tap.",
       },
       {
-        es: "Debajo van tus números de la semana: la racha, los entrenamientos que registraste y el peso total que moviste. Si todavía no tienes plan, Hoy te lleva a crearlo.",
-        en: "Below that are your numbers for the week: your streak, the workouts you logged and the total load you moved. If you do not have a plan yet, Today takes you to build one.",
+        es: "Debajo van tus números de la semana: la racha, cuánto llevas de la meta de tu plan y el peso total que moviste. Si dejaste un entrenamiento a medias, desde aquí lo retomas. Si todavía no tienes plan, Hoy te lleva a crearlo.",
+        en: "Below that are your numbers for the week: your streak, how far along your plan's goal you are and the total load you moved. If you left a workout unfinished, you pick it up from here. If you do not have a plan yet, Today takes you to build one.",
       },
     ],
   },
   plan: {
     name: { es: "Tu plan", en: "Your plan" },
     lead: {
-      es: "Una semana de entrenamiento armada con lo que tienes a mano.",
-      en: "A week of training built around what you actually have.",
+      es: "Una semana de entrenamiento armada con las máquinas de tu gimnasio.",
+      en: "A week of training built around the machines in your gym.",
     },
     body: [
       {
-        es: "Nos dices dónde entrenas, qué buscas, cuántos días puedes y qué equipo tienes, y te armamos la semana completa: qué día toca qué, con cuántas series y repeticiones y cuánto descansar.",
-        en: "You tell us where you train, what you are after, how many days you have and what kit you own, and we build the full week: what falls on which day, with how many sets and reps, and how long to rest.",
+        es: "Nos dices qué buscas, cuántos días puedes, cuánto tiempo tienes y qué hay en tu gimnasio, y te armamos la semana completa: qué día toca qué, con cuántas series y repeticiones y cuánto descansar.",
+        en: "You tell us what you are after, how many days and how much time you have, and what your gym offers, and we build the full week: what falls on which day, with how many sets and reps, and how long to rest.",
       },
       {
         es: "El orden no es casual: primero los ejercicios grandes, que piden fuerza y concentración, y al final el trabajo de aislamiento y de abdomen. Si algo no te encaja, se cambia.",
@@ -65,8 +65,8 @@ export const GUIDE: Record<GuideTopic, Topic> = {
     },
     body: [
       {
-        es: "Cualquier ejercicio de tu plan se puede cambiar por otro que trabaje el mismo músculo con un movimiento parecido. Te proponemos alternativas ordenadas por lo cerca que están, y primero las que puedes hacer con tu equipo.",
-        en: "Any exercise in your plan can be swapped for another that trains the same muscle with a similar movement. We rank the alternatives by how close they are, and put the ones your kit allows first.",
+        es: "Cualquier ejercicio de tu plan se puede cambiar por otro que trabaje el mismo músculo con un movimiento parecido. Te proponemos alternativas ordenadas por lo cerca que están, y primero las que puedes hacer en tu gimnasio. Mientras entrenas, el cambio vale solo por ese día.",
+        en: "Any exercise in your plan can be swapped for another that trains the same muscle with a similar movement. We rank the alternatives by how close they are, and put the ones your gym allows first. While you train, a swap only counts for that day.",
       },
       {
         es: "No hay límite: un plan que no se puede ajustar al gimnasio de tu barrio no sirve de nada.",
@@ -82,8 +82,8 @@ export const GUIDE: Record<GuideTopic, Topic> = {
     },
     body: [
       {
-        es: "Al empezar el entrenamiento aparece la lista de series con su peso y sus repeticiones. Apuntas lo que hiciste de verdad y lo marcas: eso es todo lo que pide la app.",
-        en: "When you start a workout you get the list of sets with their weight and reps. You note down what you actually did and tick it off: that is all the app asks of you.",
+        es: "Al empezar el entrenamiento aparece la lista de series con su peso y sus repeticiones. Te decimos cuánto levantaste la última vez y si toca subir; al marcar una serie empieza el descanso. Se guarda solo, así que puedes salir y volver.",
+        en: "When you start a workout you get the list of sets with their weight and reps. We tell you what you lifted last time and whether to go up; ticking a set starts your rest. It saves as you go, so you can leave and come back.",
       },
       {
         es: "Registrar es lo que hace que todo lo demás funcione: de ahí salen tu racha, tu volumen semanal y tus récords. Sin eso, la app no sabe nada de ti.",
