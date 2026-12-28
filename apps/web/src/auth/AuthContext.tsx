@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  ApiError,
   apiAuthConfig,
   apiChangePassword,
   apiDeleteAccount,
@@ -44,6 +45,24 @@ interface AuthValue {
   deleteAccount: (input: { password?: string; confirm?: string }) => Promise<void>;
 }
 
+const RETRY_DELAYS_MS = [1000, 2000, 4000, 8000];
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const isRejectedSession = (error: unknown) => error instanceof ApiError && error.status === 401;
+
+async function withRetries<T>(load: () => Promise<T>): Promise<T> {
+  for (const delay of RETRY_DELAYS_MS) {
+    try {
+      return await load();
+    } catch (error) {
+      if (isRejectedSession(error)) throw error;
+      await wait(delay);
+    }
+  }
+  return load();
+}
+
 const AuthContext = createContext<AuthValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -54,7 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<AuthConfig | null>(null);
 
   useEffect(() => {
-    apiAuthConfig()
+    withRetries(apiAuthConfig)
       .then(setConfig)
       .catch(() => setConfig({ googleClientId: null, closedBeta: true, passwordAuth: false }));
   }, []);
@@ -65,9 +84,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSessionReady(true);
       return;
     }
-    apiMe()
+    withRetries(apiMe)
       .then(setUser)
-      .catch(() => setToken(null))
+      .catch((error) => {
+        if (isRejectedSession(error)) setToken(null);
+      })
       .finally(() => setSessionReady(true));
   }, []);
 
