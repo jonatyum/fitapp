@@ -11,6 +11,11 @@ import { Dialog } from "./ui/Dialog";
 import { Icon } from "./ui/Icon";
 
 const MONDAY = new Date(2024, 0, 1);
+const TIMES = Array.from({ length: 96 }, (_, i) => {
+  const hours = String(Math.floor(i / 4)).padStart(2, "0");
+  const minutes = String((i % 4) * 15).padStart(2, "0");
+  return `${hours}:${minutes}`;
+});
 
 export function ReminderDialog({
   daysPerWeek,
@@ -29,10 +34,16 @@ export function ReminderDialog({
   const nameOf = (index: number) =>
     dayName.format(new Date(MONDAY.getFullYear(), MONDAY.getMonth(), MONDAY.getDate() + index));
 
+  const timeFormat = new Intl.DateTimeFormat(lang, { timeStyle: "short" });
+  const timeLabel = (value: string) => {
+    const [hours, minutes] = value.split(":").map(Number);
+    return timeFormat.format(new Date(2024, 0, 1, hours, minutes));
+  };
+
   const toggle = (day: WeekDay) =>
     setDays((prev) => (prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]));
 
-  const ready = days.length > 0 && time !== "";
+  const ready = days.length > 0;
   const reminder = {
     title: t("reminderEvent"),
     details: window.location.origin,
@@ -71,12 +82,16 @@ export function ReminderDialog({
           <label className="field-label" htmlFor="reminder-time">
             {t("reminderTime")}
           </label>
-          <input
-            id="reminder-time"
-            type="time"
-            value={time}
-            onChange={(e) => setTime(e.target.value)}
-          />
+          <div className="select">
+            <select id="reminder-time" value={time} onChange={(e) => setTime(e.target.value)}>
+              {TIMES.map((option) => (
+                <option key={option} value={option}>
+                  {timeLabel(option)}
+                </option>
+              ))}
+            </select>
+            <Icon name="chevron-down" size={18} />
+          </div>
         </div>
         <button
           className="btn primary lg block"
