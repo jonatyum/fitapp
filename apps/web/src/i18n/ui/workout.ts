@@ -6,6 +6,8 @@ export type WorkoutKey =
   | "finish"
   | "discardConfirm"
   | "addSet"
+  | "removeSet"
+  | "removeSetAria"
   | "setCol"
   | "repsCol"
   | "weightCol"
@@ -47,6 +49,8 @@ export const workout: Record<Lang, Record<WorkoutKey, string>> = {
     finish: "Finish",
     discardConfirm: "Discard this workout?",
     addSet: "One more",
+    removeSet: "Remove",
+    removeSetAria: "Remove an unfinished set of {name}",
     setCol: "Set",
     repsCol: "Reps",
     weightCol: "kg",
@@ -87,6 +91,8 @@ export const workout: Record<Lang, Record<WorkoutKey, string>> = {
     finish: "Terminar",
     discardConfirm: "¿Descartar este entrenamiento?",
     addSet: "Una más",
+    removeSet: "Quitar",
+    removeSetAria: "Quitar una serie sin hacer de {name}",
     setCol: "Serie",
     repsCol: "Reps",
     weightCol: "kg",

@@ -165,6 +165,16 @@ export function WorkoutLogger({
       { ...(rows[rows.length - 1] ?? { reps: "10", weight: "" }), done: false },
     ]);
 
+  const removeSet = (exIdx: number) => {
+    const target = entries[exIdx].rows.map((r) => r.done).lastIndexOf(false);
+    if (target < 0 || entries[exIdx].rows.length < 2) return;
+    editRows(exIdx, (rows) => rows.filter((_, j) => j !== target));
+    const pending = entries.some((e, i) =>
+      e.rows.some((r, j) => !r.done && !(i === exIdx && j === target)),
+    );
+    if (!pending) setRest(null);
+  };
+
   const toggleSet = (exIdx: number, setIdx: number) => {
     const entry = entries[exIdx];
     const done = !entry.rows[setIdx].done;
@@ -417,13 +427,24 @@ export function WorkoutLogger({
             </table>
 
             {!cardio && (
-              <button
-                className={`btn ${e.rows.every((r) => r.done) ? "primary" : "secondary"}`}
-                onClick={() => addSet(exIdx)}
-              >
-                <Icon name="plus" size={16} />
-                {t("addSet")}
-              </button>
+              <div className="preview-actions">
+                <button
+                  className="btn secondary"
+                  onClick={() => removeSet(exIdx)}
+                  disabled={e.rows.length < 2 || e.rows.every((r) => r.done)}
+                  aria-label={t("removeSetAria", { name })}
+                >
+                  <Icon name="minus" size={16} />
+                  {t("removeSet")}
+                </button>
+                <button
+                  className={`btn ${e.rows.every((r) => r.done) ? "primary" : "secondary"}`}
+                  onClick={() => addSet(exIdx)}
+                >
+                  <Icon name="plus" size={16} />
+                  {t("addSet")}
+                </button>
+              </div>
             )}
           </section>
         );
