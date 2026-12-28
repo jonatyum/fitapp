@@ -51,6 +51,7 @@ export function googleCalendarUrl(reminder: Reminder): string {
     details: reminder.details,
     dates: `${start}/${end}`,
     recur: `RRULE:${rule}`,
+    ctz: Intl.DateTimeFormat().resolvedOptions().timeZone,
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }

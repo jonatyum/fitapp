@@ -54,7 +54,7 @@ export function ReminderDialog({
     <Dialog title={t("reminderTitle")} onClose={onClose}>
       <div className="reminder">
         <p>{t("reminderLead")}</p>
-        <div className="chip-row" role="group" aria-label={t("reminderDays")}>
+        <div className="reminder-days" role="group" aria-label={t("reminderDays")}>
           {WEEK_DAYS.map((day, i) => (
             <button
               key={day}
@@ -62,8 +62,8 @@ export function ReminderDialog({
               aria-pressed={days.includes(day)}
               onClick={() => toggle(day)}
             >
-              {days.includes(day) && <Icon name="check" size={14} />}
               {nameOf(i)}
+              <Icon name={days.includes(day) ? "check" : "plus"} size={14} />
             </button>
           ))}
         </div>
